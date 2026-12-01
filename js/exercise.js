@@ -1,4 +1,5 @@
-// Úvod lekce a přehrávač cvičení (mc, listen, gap, pair, build, type, dict, speak, info, fill, num, tip).
+// Úvod lekce a přehrávač cvičení (mc, listen, gap, pair, build, type, dict, speak, info, fill, num, tip, order).
+// order = poskládej scénář z bloků jako ve Scratchi: "ud|po kliknutí na ⚑", vstup {Ahoj!}, rozbalovací [zpráva1].
 // num umí i desetinné číslo (dec) a periodické číslo (per). Periodu v textu píšeme v [ ]: "0,1[6]".
 // tip = „Tipni si“: dítě vybere svůj tip, nic se nehodnotí. Info s „tip“ ho na konci lekce ukáže vedle vysvětlení.
 // more = vysvětlení, které se ukáže po odpovědi (správné i ukázané).
@@ -106,6 +107,12 @@ function show(opt = {}) {
     body = `<p class="q">${safeHtml(E.q)}</p><div class="fillwrap" id="fill">${fillSvg(E)}</div>
      <p class="cz fcount" id="fcount">Klepnutím dílek vybarvíš, dalším klepnutím ho zase odbarvíš.</p>`;
   } else if (E.t === 'num') { body = `<p class="q">${safeHtml(E.q)}</p>${numForm(E)}`; }
+  else if (E.t === 'order') {
+    E._tiles = shuffle(E.a.concat(E.extra || []));
+    body = `<p class="q">${safeHtml(E.q)}</p><div class="scr build" id="line" aria-label="Tvůj scénář"></div>
+     <p class="cz">Klepni na blok dole a přidá se do scénáře. Klepnutím ve scénáři ho zase vrátíš.</p>
+     <div class="blks" id="pool">${E._tiles.map((b, k) => blk(b, 'button', `data-k="${k}"`)).join('')}</div>`;
+  }
 
   app.innerHTML = `<div class="card">${body}<div id="fb" aria-live="polite"></div>
    <div class="actions" id="acts">${check ? '<button class="btn wide" id="check">Zkontrolovat</button>' : ''}</div></div>`;
@@ -128,6 +135,7 @@ function show(opt = {}) {
   }
   if (E.t === 'info') { answered = true; cont(true, 'Rozumím, dál'); }
   if (E.t === 'fill') wireFill();
+  if (E.t === 'order') wireOrder();
   if (E.t === 'num') {
     $$('#numf input').forEach((i, k, all) => {
       i.onkeydown = e => { if (e.key === 'Enter') { const n = all[k + 1]; n ? n.focus() : checkNum(); } };
@@ -152,7 +160,7 @@ function full() {
   if (E.t === 'mc') return E._mute ? E.a : /[áéíóúůýčďěňřšťž]/i.test(E.a) ? (E.say || '') : E.a; // česky psané balíčky ukážou odpověď vždycky
   if (E.t === 'fill') return E.show || pl(E.a, 'dílek', 'dílky', 'dílků');
   if (E.t === 'num') return E.show || numText(E.a, E.form);
-  return '';
+  return ''; // order: správný scénář se ukáže poskládaný nahoře
 }
 function good() {
   answered = true;
@@ -168,7 +176,8 @@ function good() {
 function bad(final, msg) {
   if (!final) { tries++; sfx.hint(); fb(false, `<h3>Ještě jednou</h3><p>${msg}</p>`); return; }
   answered = true;
-  fb(false, `<h3>Tohle si zapamatuj</h3><p>Správně je: <b>${escN(full())}</b></p>${msg ? `<p>${msg}</p>` : ''}${cur.more ? more() : cur.why ? `<p>${escN(cur.why)}</p>` : ''}${run.mode !== 'review' ? '<p class="cz">Tahle úloha se ti ještě jednou vrátí na konci lekce.</p>' : ''}`);
+  const sf = full();
+  fb(false, `<h3>Tohle si zapamatuj</h3>${sf ? `<p>Správně je: <b>${escN(sf)}</b></p>` : cur.t === 'order' ? '<p>Správné pořadí bloků je teď poskládané nahoře.</p>' : ''}${msg ? `<p>${msg}</p>` : ''}${cur.more ? more() : cur.why ? `<p>${escN(cur.why)}</p>` : ''}${run.mode !== 'review' ? '<p class="cz">Tahle úloha se ti ještě jednou vrátí na konci lekce.</p>' : ''}`);
   sfx.reveal();
   const f = full(); if (!cur._mute) later(() => speak(f), 400);
   if (!S.mist.includes(cur.id)) { S.mist.push(cur.id); save(); }
@@ -252,6 +261,44 @@ function wireBuild() {
     else bad(true);
   };
 }
+/* ---------- poskládej scénář (Scratch) ---------- */
+// Blok: "ud|po kliknutí na ⚑". Kategorie = barva jako ve Scratchi: ud Události, vz Vzhled, ov Ovládání, zv Zvuk, po Pohyb.
+// {Ahoj!} = bílé políčko, [zpráva1] = rozbalovací nabídka, ⚑ = zelená vlajka. Klobouček (začátek scénáře) = Události začínající „po “.
+export function blk(s, tag = 'span', attrs = '') {
+  const i = String(s).indexOf('|'), cat = String(s).slice(0, i), txt = String(s).slice(i + 1);
+  const hat = cat === 'ud' && /^po /.test(txt) ? ' hat' : '';
+  const html = esc(txt).replace(/\{([^{}]*)\}/g, '<i class="in">$1</i>').replace(/\[([^\[\]]*)\]/g, '<i class="dd">$1</i>').replace(/⚑/g, '<i class="fl" aria-label="zelená vlajka">⚑</i>');
+  return `<${tag} class="blk ${esc(cat)}${hat}" ${attrs}>${html}</${tag}>`;
+}
+const isHat = b => /^ud\|po /.test(b);
+function wireOrder() {
+  const E = cur, line = $('#line'); E._pick = [];
+  const draw = () => {
+    line.innerHTML = E._pick.map((k, p) => blk(E._tiles[k], 'button', `data-p="${p}"`)).join('');
+    $$('.blk', line).forEach(t => t.onclick = () => { if (answered) return; const k = E._pick.splice(+t.dataset.p, 1)[0]; $(`#pool .blk[data-k="${k}"]`).classList.remove('used'); sfx.tap(); draw(); });
+  };
+  $$('#pool .blk').forEach(t => t.onclick = () => { if (answered || t.classList.contains('used')) return; t.classList.add('used'); E._pick.push(+t.dataset.k); sfx.tap(); draw(); });
+  $('#check').onclick = () => {
+    if (answered) return;
+    if (!E._pick.length) { fb(false, '<p>Klepej na bloky dole a skládej z nich scénář.</p>'); return; }
+    const used = E._pick.map(k => E._tiles[k]);
+    if (used.length === E.a.length && used.every((b, k) => b === E.a[k])) { line.classList.add('lock'); return good(); }
+    let msg, own = true; // own = nápověda z úlohy (why) se hodí jen k obsahu, ne ke kloboučku
+    const extraUsed = used.filter(b => !E.a.includes(b));
+    if (isHat(E.a[0]) && !isHat(used[0])) { msg = 'Nahoru patří blok s kloboučkem. Ten celý scénář spouští.'; own = false; }
+    else if (used.filter(isHat).length > 1 && E.a.filter(isHat).length < 2) msg = 'Scénář může mít nahoře jen jeden klobouček. Jeden z nich sem nepatří.';
+    else if (extraUsed.length) msg = 'Jeden blok sem nepatří. Dole je navíc.';
+    else if (used.length < E.a.length) msg = 'Ještě ti tam nějaký blok chybí.';
+    else msg = 'Bloky máš dobře vybrané, jen zkus změnit pořadí. Co se má stát nejdřív?';
+    if (E.why && own) msg = `${msg} ${escN(E.why)}`;
+    if (tries === 0) { bad(false, msg); return; }
+    // Ukázat správně: poskládat správný scénář.
+    line.innerHTML = E.a.map(b => blk(b)).join(''); line.classList.add('lock');
+    $$('#pool .blk').forEach(t => { t.disabled = true; });
+    bad(true);
+  };
+}
+
 /* ---------- vybarvi dílky (pizza nebo krabice) ---------- */
 function fillSvg(E) {
   const parts = E.parts, wholes = E.wholes || 1, out = [];

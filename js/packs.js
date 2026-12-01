@@ -19,7 +19,7 @@ export const KINDS = {
   mission: { list: 'missions', e: '🧭', label: 'Mise' },
   game: { list: 'games', e: '🎮', label: 'Hry' }
 };
-const EX_TYPES = ['mc', 'listen', 'gap', 'pair', 'build', 'type', 'dict', 'speak', 'info', 'fill', 'num', 'tip'];
+const EX_TYPES = ['mc', 'listen', 'gap', 'pair', 'build', 'type', 'dict', 'speak', 'info', 'fill', 'num', 'tip', 'order'];
 const NUM_FORMS = { int: 1, frac: 2, mixed: 3, dec: 2, per: 3 };
 
 /* ---------- kontrola balíčku ---------- */
@@ -80,6 +80,13 @@ export function validatePack(p) {
           if (!ok(e.a)) E.push(`${w} (num): „a“ musí být seznam ${n} celých čísel.`);
           if (e.alt !== undefined && (!arr(e.alt) || !e.alt.every(ok))) E.push(`${w} (num): „alt“ musí být seznam odpovědí ve stejném tvaru jako „a“.`);
         }
+      }
+      if (e.t === 'order') {
+        // bloky Scratche: "ud|po kliknutí na ⚑", "vz|bublina {Ahoj!} {2} sekund" (ud, vz, ov, zv, po)
+        const B = x => typeof x === 'string' && /^(ud|vz|ov|zv|po)\|.+/.test(x);
+        need('q');
+        if (!arr(e.a) || e.a.length < 2 || !e.a.every(B)) E.push(`${w} (order): „a“ musí být seznam aspoň 2 bloků ve správném pořadí, např. ["ud|po kliknutí na ⚑", "vz|bublina {Ahoj!} {2} sekund"].`);
+        if (e.extra !== undefined && (!arr(e.extra) || !e.extra.every(B))) E.push(`${w} (order): „extra“ musí být seznam bloků navíc ve stejném tvaru.`);
       }
       if (e.opts !== undefined && (!arr(e.opts) || e.opts.length < 2)) E.push(`${w}: „opts“ musí mít aspoň 2 možnosti.`);
     });
