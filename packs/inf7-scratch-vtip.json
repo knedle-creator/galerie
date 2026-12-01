@@ -1,0 +1,599 @@
+{
+ "schema": 1,
+ "id": "inf7-scratch-vtip",
+ "course": "inf7",
+ "courseTitle": "Informatika 7",
+ "subject": "inf",
+ "lang": "cs",
+ "order": 1,
+ "title": "Vtip ve Scratchi",
+ "cz": "Postavy, bubliny, čekání a zprávy",
+ "version": 1,
+ "lessons": [
+  {
+   "id": "s1-divadlo",
+   "title": "Scratch je divadlo",
+   "cz": "Scéna, postavy a první bublina",
+   "e": "🎭",
+   "intro": "<p>Vtip ve Scratchi je jako malé divadlo. Postavy jsou herci, pozadí je kulisa a každý herec má svůj scénář: seznam bloků, co má dělat.</p><p class=\"cz\">Asi 6 minut. Počítač teď nepotřebuješ.</p>",
+   "ex": [
+    {
+     "t": "info",
+     "html": "<h3>Divadlo ve Scratchi</h3><div class=\"rule\"><p>🖼️ <b>Scéna</b> = jeviště. Má <b>pozadí</b>, tedy kulisu.</p><p>🐶 🐱 <b>Postavy</b> = herci.</p><p>📜 <b>Scénáře</b> = co má každý herec dělat. Skládají se z barevných bloků.</p></div><p>Každá postava má <b>svoje vlastní scénáře</b>. Když dole vpravo klepneš na psa, vidíš jen psí bloky. Když klepneš na kočku, vidíš kočičí.</p>"
+    },
+    {
+     "t": "mc",
+     "q": "Chceš změnit, co říká pes. Kde najdeš jeho bloky?",
+     "opts": [
+      "Dole vpravo klepnu na psa a dívám se do záložky Scénáře",
+      "Klepnu na pozadí scény",
+      "Otevřu záložku Zvuky"
+     ],
+     "a": "Dole vpravo klepnu na psa a dívám se do záložky Scénáře",
+     "why": "Každý herec má svůj scénář. Nejdřív vyber herce, kterého chceš vidět."
+    },
+    {
+     "t": "info",
+     "html": "<h3>Start: zelená vlajka</h3><div class=\"scr\"><span class=\"blk ud hat\">po kliknutí na <i class=\"fl\">⚑</i></span></div><p>Blok s kulatou čepicí se jmenuje <b>klobouček</b>. Je vždycky <b>úplně nahoře</b> a spouští celý scénář.</p><p>Když nad scénou klepneš na zelenou vlajku, <b>začnou všechny postavy naráz</b>. Jako když startér odstartuje závod.</p>"
+    },
+    {
+     "t": "mc",
+     "q": "Který blok musí být úplně nahoře, aby se scénář spustil po klepnutí na vlajku?",
+     "opts": [
+      "po kliknutí na ⚑",
+      "bublina Ahoj! 2 sekund",
+      "čekej 1 sekund"
+     ],
+     "a": "po kliknutí na ⚑",
+     "why": "Hledej blok, který začíná slovem „po“. Ten scénář spouští."
+    },
+    {
+     "t": "info",
+     "html": "<h3>Bublina: postava mluví</h3><div class=\"scr\"><span class=\"blk vz\">bublina <i class=\"in\">Ahoj!</i> <i class=\"in\">2</i> sekund</span></div><p>Bublina se ukáže <b>na 2 sekundy</b> a zmizí. Teprve potom jde scénář na další blok.</p><div class=\"scr\"><span class=\"blk vz\">bublina <i class=\"in\">Ahoj!</i></span></div><p>Tahle bublina <b>nezmizí</b> a scénář jede hned dál.</p><p class=\"cz\">Na vtip skoro vždycky chceš tu se sekundami.</p>"
+    },
+    {
+     "t": "mc",
+     "q": "Pes má říct „Ahoj!“ a bublina má za 2 sekundy zmizet. Který blok použiješ?",
+     "opts": [
+      "bublina Ahoj! 2 sekund",
+      "bublina Ahoj!",
+      "myšlenka Ahoj!"
+     ],
+     "a": "bublina Ahoj! 2 sekund",
+     "why": "Hledej blok, ve kterém jsou sekundy."
+    },
+    {
+     "t": "mc",
+     "q": "Kočka nemá nic říct nahlas, jen si v duchu myslí „Hmm…“. Který blok?",
+     "opts": [
+      "myšlenka Hmm… 2 sekund",
+      "bublina Hmm… 2 sekund"
+     ],
+     "a": "myšlenka Hmm… 2 sekund",
+     "why": "Bublina = mluvím nahlas. Myšlenka = jen si to myslím.",
+     "more": "Myšlenka má tvar obláčku, bublina má ocásek k puse."
+    },
+    {
+     "t": "pair",
+     "q": "Spoj blok s tím, co dělá.",
+     "pairs": [
+      [
+       "po kliknutí na ⚑",
+       "začne po klepnutí na vlajku"
+      ],
+      [
+       "bublina … 2 sekund",
+       "2 sekundy mluví"
+      ],
+      [
+       "myšlenka … 2 sekund",
+       "2 sekundy přemýšlí"
+      ],
+      [
+       "čekej 2 sekund",
+       "2 sekundy nic nedělá"
+      ]
+     ]
+    },
+    {
+     "t": "order",
+     "q": "Poskládej psí scénář: po vlajce řekne „Ahoj!“ a potom „Jak se máš?“.",
+     "a": [
+      "ud|po kliknutí na ⚑",
+      "vz|bublina {Ahoj!} {2} sekund",
+      "vz|bublina {Jak se máš?} {2} sekund"
+     ],
+     "why": "Nejdřív start, pak to, co pes řekne jako první."
+    },
+    {
+     "t": "mc",
+     "q": "Co se stane, když dáš pod sebe dvě bubliny se sekundami?",
+     "opts": [
+      "Nejdřív první bublina, za 2 sekundy ji vystřídá druhá",
+      "Obě bubliny se ukážou najednou",
+      "Ukáže se jen ta spodní"
+     ],
+     "a": "Nejdřív první bublina, za 2 sekundy ji vystřídá druhá",
+     "why": "Blok se sekundami počká, než bublina zmizí. Teprve pak jde scénář dál."
+    },
+    {
+     "t": "info",
+     "html": "<h3>Co už umíš</h3><p>✔️ Scéna, postavy a jejich scénáře.<br>✔️ Klobouček „po kliknutí na ⚑“ patří nahoru.<br>✔️ Bublina se sekundami mluví a pak počká.</p><p>Příště: co se stane, když mluví dvě postavy.</p>"
+    }
+   ]
+  },
+  {
+   "id": "s2-casovani",
+   "title": "Kdo mluví kdy",
+   "cz": "Postavy se střídají pomocí čekání",
+   "e": "⏱️",
+   "intro": "<p>Ve vtipu mluví aspoň dvě postavy a mají se střídat. Dnes je naučíš počkat, až ta druhá domluví.</p><p class=\"cz\">Asi 7 minut. Na počítání se hodí papír.</p>",
+   "ex": [
+    {
+     "t": "info",
+     "html": "<h3>Vtip na dnešek</h3><div class=\"rule\"><p>🧔 Trenér: <i>„Proč jedeš tak pomalu?“</i></p><p>🛶 Kanoistka: <i>„Říkal jste, ať si trať pořádně prohlédnu!“</i></p><p>🧔 Trenér: <i>„Myslel jsem před závodem…“</i></p></div>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>Proč to nefunguje?</h3><div class=\"scr\"><b class=\"kdo\">🧔 Trenér</b><span class=\"blk ud hat\">po kliknutí na <i class=\"fl\">⚑</i></span><span class=\"blk vz\">bublina <i class=\"in\">Proč jedeš tak pomalu?</i> <i class=\"in\">2</i> sekund</span></div><div class=\"scr\"><b class=\"kdo\">🛶 Kanoistka</b><span class=\"blk ud hat\">po kliknutí na <i class=\"fl\">⚑</i></span><span class=\"blk vz\">bublina <i class=\"in\">Říkal jste…</i> <i class=\"in\">3</i> sekund</span></div><p>Klepneš na vlajku a… <b>oba mluví najednou</b>. Bubliny se překrývají a vtip nikdo nepochopí.</p>"
+    },
+    {
+     "t": "mc",
+     "q": "Proč mluví obě postavy najednou?",
+     "opts": [
+      "Oba scénáře začínají vlajkou ve stejnou chvíli",
+      "Scratch je pokažený",
+      "Postavy stojí moc blízko u sebe"
+     ],
+     "a": "Oba scénáře začínají vlajkou ve stejnou chvíli",
+     "why": "Podívej se na první blok u obou postav. Kdy se oba spustí?"
+    },
+    {
+     "t": "info",
+     "html": "<h3>Řešení: čekej</h3><div class=\"scr\"><b class=\"kdo\">🧔 Trenér</b><span class=\"blk ud hat\">po kliknutí na <i class=\"fl\">⚑</i></span><span class=\"blk vz\">bublina <i class=\"in\">Proč jedeš tak pomalu?</i> <i class=\"in\">2</i> sekund</span></div><div class=\"scr\"><b class=\"kdo\">🛶 Kanoistka</b><span class=\"blk ud hat\">po kliknutí na <i class=\"fl\">⚑</i></span><span class=\"blk ov\">čekej <i class=\"in\">2</i> sekund</span><span class=\"blk vz\">bublina <i class=\"in\">Říkal jste…</i> <i class=\"in\">3</i> sekund</span></div><p class=\"vysl\">Kdo nemluví, čeká.</p><p>Kanoistka čeká <b>stejně dlouho</b>, jako mluví trenér. Až potom promluví. Blok <b>čekej</b> najdeš v oranžové skupině <b>Ovládání</b>.</p>"
+    },
+    {
+     "t": "num",
+     "form": "int",
+     "q": "Trenér mluví 2 sekundy. Kolik sekund má kanoistka na začátku čekat?",
+     "a": [
+      2
+     ],
+     "why": "Kanoistka čeká, dokud mluví trenér. Jak dlouho trenér mluví?"
+    },
+    {
+     "t": "info",
+     "html": "<h3>Časová osa</h3><p>Fialová = mluví, oranžová = čeká.</p><div class=\"osa\"><div class=\"osa-r\"><b>🧔</b><span class=\"s mluv w2\">mluví</span><span class=\"s ceka w3\">čeká</span><span class=\"s mluv w2\">mluví</span></div><div class=\"osa-r\"><b>🛶</b><span class=\"s ceka w2\">čeká</span><span class=\"s mluv w3\">mluví</span><span class=\"s nic w2\"></span></div><div class=\"osa-r osa-s\"><b></b><span class=\"w1\">0</span><span class=\"w1\">1</span><span class=\"w1\">2</span><span class=\"w1\">3</span><span class=\"w1\">4</span><span class=\"w1\">5</span><span class=\"w1\">6</span></div></div><p class=\"cz\">Čísla dole jsou sekundy od klepnutí na vlajku.</p>"
+    },
+    {
+     "t": "num",
+     "form": "int",
+     "q": "Trenér má promluvit podruhé, až kanoistka domluví. Kanoistka mluví 3 sekundy. Kolik sekund čeká trenér mezi svými bublinami?",
+     "a": [
+      3
+     ],
+     "why": "Na časové ose je oranžový kousek u trenéra stejně dlouhý jako fialový u kanoistky."
+    },
+    {
+     "t": "order",
+     "q": "Poskládej trenérův scénář. Pozor, jeden blok je navíc.",
+     "a": [
+      "ud|po kliknutí na ⚑",
+      "vz|bublina {Proč jedeš tak pomalu?} {2} sekund",
+      "ov|čekej {3} sekund",
+      "vz|bublina {Myslel jsem před závodem…} {2} sekund"
+     ],
+     "extra": [
+      "ov|čekej {2} sekund"
+     ],
+     "why": "Trenér čeká, dokud mluví kanoistka. Ta mluví 3 sekundy."
+    },
+    {
+     "t": "num",
+     "form": "int",
+     "q": "Trenér 2 sekundy, kanoistka 3 sekundy, trenér 2 sekundy. Za kolik sekund od vlajky vtip skončí?",
+     "a": [
+      7
+     ],
+     "why": "Sečti, jak dlouho mluví všichni dohromady."
+    },
+    {
+     "t": "info",
+     "html": "<h3>Háček s čekáním</h3><p>Když prodloužíš jednu bublinu, musíš <b>přepočítat čekání</b> u druhé postavy. U dlouhého vtipu je to spousta počítání a snadno se to splete.</p><p>Proto má Scratch lepší trik: <b>zprávy</b>. Ty přijdou příště.</p>"
+    },
+    {
+     "t": "mc",
+     "q": "Prodloužíš trenérovu první bublinu ze 2 na 4 sekundy. Co musíš změnit u kanoistky?",
+     "opts": [
+      "Čekání na začátku ze 2 na 4 sekundy",
+      "Nic, Scratch to pohlídá sám",
+      "Její bublinu na 4 sekundy"
+     ],
+     "a": "Čekání na začátku ze 2 na 4 sekundy",
+     "why": "Kanoistka čeká, dokud mluví trenér. Mluví teď déle?"
+    }
+   ]
+  },
+  {
+   "id": "s3-zpravy",
+   "title": "Zprávy: dej druhému vědět",
+   "cz": "Vyšli zprávu a po obdržení zprávy",
+   "e": "📨",
+   "intro": "<p>Zprávy fungují jako zpráva v mobilu: jedna postava pošle zprávu a druhá se podle ní rozjede. Nikdo nemusí počítat sekundy.</p><p class=\"cz\">Asi 7 minut.</p>",
+   "ex": [
+    {
+     "t": "info",
+     "html": "<h3>Vtip na dnešek</h3><div class=\"rule\"><p>🐶 Pes: <i>„Víš, který pes umí kouzlit?“</i></p><p>🐱 Kočka: <i>„Nevím. Který?“</i></p><p>🐶 Pes: <i>„Labradabra!“</i></p></div><p class=\"cz\">Labrador + abrakadabra 😄</p>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>Dva nové bloky</h3><div class=\"scr\"><span class=\"blk ud\">vyšli zprávu <i class=\"dd\">kočka</i></span></div><p><b>Vyšli zprávu</b> = pošlu povel všem postavám. Jako zpráva do skupiny.</p><div class=\"scr\"><span class=\"blk ud hat\">po obdržení zprávy <i class=\"dd\">kočka</i></span></div><p><b>Po obdržení zprávy</b> je klobouček. Tenhle scénář začne, <b>až zpráva přijde</b>.</p><p class=\"cz\">Oba bloky jsou ve žluté skupině Události.</p>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>Jak si to předají</h3><div class=\"scr\"><b class=\"kdo\">🐶 Pes</b><span class=\"blk ud hat\">po kliknutí na <i class=\"fl\">⚑</i></span><span class=\"blk vz\">bublina <i class=\"in\">Víš, který pes umí kouzlit?</i> <i class=\"in\">2</i> sekund</span><span class=\"blk ud\">vyšli zprávu <i class=\"dd\">kočka</i></span></div><div class=\"scr\"><b class=\"kdo\">🐱 Kočka</b><span class=\"blk ud hat\">po obdržení zprávy <i class=\"dd\">kočka</i></span><span class=\"blk vz\">bublina <i class=\"in\">Nevím. Který?</i> <i class=\"in\">2</i> sekund</span></div><p>Pes domluví a pošle zprávu „kočka“. Kočka na ni čekala, a tak hned odpoví. <b>Žádné počítání sekund.</b></p>"
+    },
+    {
+     "t": "mc",
+     "q": "Kočičí scénář začíná blokem „po obdržení zprávy kočka“. Kdy kočka promluví?",
+     "opts": [
+      "Až pes vyšle zprávu kočka",
+      "Hned po klepnutí na vlajku",
+      "Nikdy"
+     ],
+     "a": "Až pes vyšle zprávu kočka",
+     "why": "Klobouček „po obdržení zprávy“ čeká na jednu věc. Na jakou?"
+    },
+    {
+     "t": "mc",
+     "q": "Kam do psího scénáře patří blok „vyšli zprávu kočka“?",
+     "opts": [
+      "Pod psí bublinu, až pes domluví",
+      "Nad psí bublinu, hned pod vlajku",
+      "Do kočičího scénáře"
+     ],
+     "a": "Pod psí bublinu, až pes domluví",
+     "why": "Kočka má začít mluvit, až pes domluví. Kdy má tedy zpráva odejít?"
+    },
+    {
+     "t": "info",
+     "html": "<h3>Jak vytvoříš novou zprávu</h3><p>1. Ze žluté skupiny <b>Události</b> přetáhni blok <b>vyšli zprávu</b>.</p><p>2. Klepni na šipku ▾ u <b>zpráva1</b> a vyber <b>Nová zpráva</b>.</p><p>3. Napiš název. Pojmenuj zprávu podle toho, <b>kdo je na řadě</b>: „kočka“, „pes“, „smích“.</p><p class=\"cz\">Stejnou zprávu pak vybereš šipkou i v bloku „po obdržení zprávy“.</p>"
+    },
+    {
+     "t": "mc",
+     "q": "Pes vyšle zprávu „odpověz“, ale kočka čeká na zprávu „kočka“. Co se stane?",
+     "opts": [
+      "Kočka mlčí, protože její zpráva nepřišla",
+      "Kočka stejně odpoví",
+      "Scratch názvy opraví sám"
+     ],
+     "a": "Kočka mlčí, protože její zpráva nepřišla",
+     "why": "Kočka reaguje jen na jednu zprávu. Přišla ta její?"
+    },
+    {
+     "t": "order",
+     "q": "Poskládej kočičí scénář. Jeden blok je navíc.",
+     "a": [
+      "ud|po obdržení zprávy [kočka]",
+      "vz|bublina {Nevím. Který?} {2} sekund"
+     ],
+     "extra": [
+      "ud|po kliknutí na ⚑"
+     ],
+     "why": "Kočka nemá začít vlajkou, ale až přijde zpráva."
+    },
+    {
+     "t": "info",
+     "html": "<h3>Štafeta zpráv</h3><div class=\"scr\"><b class=\"kdo\">🐶 Pes</b><span class=\"blk ud hat\">po kliknutí na <i class=\"fl\">⚑</i></span><span class=\"blk vz\">bublina <i class=\"in\">Víš, který pes umí kouzlit?</i> <i class=\"in\">2</i> sekund</span><span class=\"blk ud\">vyšli zprávu <i class=\"dd\">kočka</i></span></div><div class=\"scr\"><b class=\"kdo\">🐱 Kočka</b><span class=\"blk ud hat\">po obdržení zprávy <i class=\"dd\">kočka</i></span><span class=\"blk vz\">bublina <i class=\"in\">Nevím. Který?</i> <i class=\"in\">2</i> sekund</span><span class=\"blk ud\">vyšli zprávu <i class=\"dd\">pes</i></span></div><div class=\"scr\"><b class=\"kdo\">🐶 Pes (druhý scénář)</b><span class=\"blk ud hat\">po obdržení zprávy <i class=\"dd\">pes</i></span><span class=\"blk vz\">bublina <i class=\"in\">Labradabra!</i> <i class=\"in\">2</i> sekund</span></div><p>Jako štafeta: každý domluví a <b>předá slovo</b> dalšímu. Pes má <b>dva scénáře</b>: jeden startuje vlajkou, druhý zprávou.</p>"
+    },
+    {
+     "t": "mc",
+     "q": "Kolik scénářů má v tomhle vtipu pes?",
+     "opts": [
+      "2",
+      "1",
+      "3"
+     ],
+     "a": "2",
+     "why": "Spočítej psí kloboučky: jeden s vlajkou, jeden se zprávou."
+    },
+    {
+     "t": "order",
+     "q": "Poskládej druhý psí scénář, ten s pointou.",
+     "a": [
+      "ud|po obdržení zprávy [pes]",
+      "vz|bublina {Labradabra!} {2} sekund"
+     ],
+     "extra": [
+      "ud|vyšli zprávu [pes]"
+     ],
+     "why": "Pes má promluvit, až mu kočka předá slovo."
+    },
+    {
+     "t": "pair",
+     "q": "Spoj blok s tím, co dělá.",
+     "pairs": [
+      [
+       "vyšli zprávu",
+       "pošlu povel ostatním"
+      ],
+      [
+       "po obdržení zprávy",
+       "začnu, až povel přijde"
+      ],
+      [
+       "po kliknutí na ⚑",
+       "začnu po klepnutí na vlajku"
+      ],
+      [
+       "čekej 2 sekund",
+       "2 sekundy nic nedělám"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4-pointa",
+   "title": "Pointa a úklid",
+   "cz": "Kostým, zvuk a druhé spuštění",
+   "e": "😂",
+   "intro": "<p>Vtip končí <b>pointou</b>, tedy vtipným koncem. Ve Scratchi ji můžeš ozdobit: postava se třeba zasměje. A poznáš past, na kterou se často zapomíná.</p><p class=\"cz\">Asi 8 minut.</p>",
+   "ex": [
+    {
+     "t": "info",
+     "html": "<h3>Jak ozdobit pointu</h3><div class=\"scr\"><span class=\"blk vz\">změň kostým na <i class=\"dd\">smích</i></span></div><p>Postava se převlékne: jiný obličej, jiná póza. Kostýmy najdeš v záložce <b>Kostýmy</b>.</p><div class=\"scr\"><span class=\"blk vz\">přepni pozadí na <i class=\"dd\">jeviště</i></span></div><p>Změní se kulisa za postavami.</p><div class=\"scr\"><span class=\"blk zv\">začni hrát zvuk <i class=\"dd\">smích</i></span></div><p>Ozve se zvuk. Nový zvuk přidáš v záložce <b>Zvuky</b>.</p>"
+    },
+    {
+     "t": "pair",
+     "q": "Spoj, co k čemu patří.",
+     "pairs": [
+      [
+       "kostým",
+       "jak vypadá postava"
+      ],
+      [
+       "pozadí",
+       "jak vypadá scéna"
+      ],
+      [
+       "zvuk",
+       "co je slyšet"
+      ]
+     ]
+    },
+    {
+     "t": "mc",
+     "q": "Na konci vtipu se má kočka smát od ucha k uchu. Který blok?",
+     "opts": [
+      "změň kostým na smích",
+      "přepni pozadí na jeviště",
+      "bublina smích 2 sekund"
+     ],
+     "a": "změň kostým na smích",
+     "why": "Má se změnit, jak vypadá kočka, ne scéna."
+    },
+    {
+     "t": "info",
+     "html": "<h3>Pointa se smíchem</h3><div class=\"scr\"><b class=\"kdo\">🐶 Pes (druhý scénář)</b><span class=\"blk ud hat\">po obdržení zprávy <i class=\"dd\">pes</i></span><span class=\"blk vz\">bublina <i class=\"in\">Labradabra!</i> <i class=\"in\">2</i> sekund</span><span class=\"blk ud\">vyšli zprávu <i class=\"dd\">smích</i></span></div><div class=\"scr\"><b class=\"kdo\">🐱 Kočka</b><span class=\"blk ud hat\">po obdržení zprávy <i class=\"dd\">smích</i></span><span class=\"blk vz\">změň kostým na <i class=\"dd\">smích</i></span><span class=\"blk zv\">začni hrát zvuk <i class=\"dd\">smích</i></span></div><p>Pes řekne pointu a pošle zprávu „smích“. Kočka se převlékne do smějícího kostýmu a ozve se smích.</p>"
+    },
+    {
+     "t": "order",
+     "q": "Poskládej kočičí smích: po zprávě „smích“ se kočka nejdřív převlékne a pak řekne „Haha!“.",
+     "a": [
+      "ud|po obdržení zprávy [smích]",
+      "vz|změň kostým na [smích]",
+      "vz|bublina {Haha!} {2} sekund"
+     ],
+     "extra": [
+      "ud|po kliknutí na ⚑"
+     ],
+     "why": "Kočka se má smát až po pointě, ne hned na startu."
+    },
+    {
+     "t": "info",
+     "html": "<h3>Past: druhé spuštění</h3><p>Vtip doběhne a kočka <b>zůstane</b> v kostýmu smích. Klepneš znovu na vlajku a vtip začne… se smějící kočkou. Pointa je prozrazená.</p><p>Scratch si pamatuje, jak to minule skončilo. <b>Sám nic nevrátí.</b></p>"
+    },
+    {
+     "t": "mc",
+     "q": "Spustíš vtip podruhé a kočka se směje už od začátku. Proč?",
+     "opts": [
+      "Na začátku jí nikdo nevrátil normální kostým",
+      "Zpráva smích přišla moc brzy",
+      "Kočka má moc krátkou bublinu"
+     ],
+     "a": "Na začátku jí nikdo nevrátil normální kostým",
+     "why": "Scratch si pamatuje, jak to minule skončilo."
+    },
+    {
+     "t": "info",
+     "html": "<h3>Úklid pod vlajkou</h3><div class=\"scr\"><b class=\"kdo\">🐱 Kočka</b><span class=\"blk ud hat\">po kliknutí na <i class=\"fl\">⚑</i></span><span class=\"blk vz\">změň kostým na <i class=\"dd\">normální</i></span><span class=\"blk po\">skoč na x: <i class=\"in\">120</i> y: <i class=\"in\">-60</i></span></div><div class=\"scr\"><b class=\"kdo\">🐶 Pes</b><span class=\"blk ud hat\">po kliknutí na <i class=\"fl\">⚑</i></span><span class=\"blk vz\">přepni pozadí na <i class=\"dd\">ulice</i></span><span class=\"blk vz\">bublina <i class=\"in\">Víš, který pes umí kouzlit?</i> <i class=\"in\">2</i> sekund</span><span class=\"blk ud\">vyšli zprávu <i class=\"dd\">kočka</i></span></div><p>Hned pod vlajku dej <b>úklid</b>: vrať kostým, pozadí i místo, kde postava stojí (<b>skoč na x: y:</b> z modré skupiny Pohyb). Pak vtip začne pokaždé stejně.</p><p class=\"cz\">Na úklid se často zapomíná. Projekt s úklidem je hotový pořádně.</p>"
+    },
+    {
+     "t": "order",
+     "q": "Poskládej kočičí úklid: po vlajce si vezme normální kostým a pak skočí na své místo.",
+     "a": [
+      "ud|po kliknutí na ⚑",
+      "vz|změň kostým na [normální]",
+      "po|skoč na x: {120} y: {-60}"
+     ],
+     "extra": [
+      "vz|změň kostým na [smích]"
+     ],
+     "why": "Na začátku vtipu se kočka ještě nesměje."
+    },
+    {
+     "t": "info",
+     "html": "<h3>Chyba není ostuda</h3><p>Programátoři chybě říkají <b>bug</b>, česky brouk. Hledat a opravovat chyby je normální část práce. Dělá to každý, kdo programuje.</p><p>Teď budeš detektiv: najdi, kde se chyba schovává. 🔍</p>"
+    },
+    {
+     "t": "mc",
+     "q": "Kočka řekne „Nevím. Který?“ a bublina <b>už nikdy nezmizí</b>. Kde je chyba?<div class=\"scr\"><b class=\"kdo\">🐱 Kočka</b><span class=\"blk ud hat\">po obdržení zprávy <i class=\"dd\">kočka</i></span><span class=\"blk vz\">bublina <i class=\"in\">Nevím. Který?</i></span><span class=\"blk ud\">vyšli zprávu <i class=\"dd\">pes</i></span></div>",
+     "opts": [
+      "Je tam bublina bez sekund",
+      "Chybí vlajka",
+      "Zpráva má špatný název"
+     ],
+     "a": "Je tam bublina bez sekund",
+     "why": "Porovnej tuhle bublinu s těmi, které mizí. Co jí chybí?"
+    },
+    {
+     "t": "mc",
+     "q": "Pes domluví, ale kočka mlčí. Kde je chyba?<div class=\"scr\"><b class=\"kdo\">🐶 Pes</b><span class=\"blk ud hat\">po kliknutí na <i class=\"fl\">⚑</i></span><span class=\"blk vz\">bublina <i class=\"in\">Víš, který pes umí kouzlit?</i> <i class=\"in\">2</i> sekund</span></div><div class=\"scr\"><b class=\"kdo\">🐱 Kočka</b><span class=\"blk ud hat\">po obdržení zprávy <i class=\"dd\">kočka</i></span><span class=\"blk vz\">bublina <i class=\"in\">Nevím. Který?</i> <i class=\"in\">2</i> sekund</span></div>",
+     "opts": [
+      "Psovi chybí „vyšli zprávu kočka“",
+      "Kočce chybí vlajka",
+      "Pes mluví moc dlouho"
+     ],
+     "a": "Psovi chybí „vyšli zprávu kočka“",
+     "why": "Kočka čeká na zprávu. Poslal jí ji někdo?"
+    },
+    {
+     "t": "mc",
+     "q": "Klepneš na vlajku a pes vůbec nic neřekne. Kde je chyba?<div class=\"scr\"><b class=\"kdo\">🐶 Pes</b><span class=\"blk vz\">bublina <i class=\"in\">Víš, který pes umí kouzlit?</i> <i class=\"in\">2</i> sekund</span><span class=\"blk ud\">vyšli zprávu <i class=\"dd\">kočka</i></span></div>",
+     "opts": [
+      "Nahoře chybí klobouček „po kliknutí na ⚑“",
+      "Bublina je moc dlouhá",
+      "Zpráva se jmenuje špatně"
+     ],
+     "a": "Nahoře chybí klobouček „po kliknutí na ⚑“",
+     "why": "Co spouští celý scénář?"
+    }
+   ]
+  },
+  {
+   "id": "s5-muj-vtip",
+   "title": "Můj vtip u počítače",
+   "cz": "Krok za krokem ve Scratchi",
+   "e": "🖥️",
+   "intro": "<p>Teď vtip postavíš [[sama|sám]] ve Scratchi. Telefon měj vedle počítače: přečti si krok, udělej ho na počítači a pak klepni na „Rozumím, dál“.</p><p class=\"cz\">Zabere to asi 30 minut. Klidně si to rozděl na dva dny.</p>",
+   "ex": [
+    {
+     "t": "info",
+     "html": "<h3>1. Vyber vtip</h3><p>Vyber si jeden, nebo vymysli vlastní:</p><div class=\"rule\"><p>🐶 <i>„Víš, který pes umí kouzlit?“</i><br>🐱 <i>„Nevím. Který?“</i><br>🐶 <i>„Labradabra!“</i></p></div><div class=\"rule\"><p>🧔 <i>„Proč jedeš tak pomalu?“</i><br>🛶 <i>„Říkal jste, ať si trať pořádně prohlédnu!“</i><br>🧔 <i>„Myslel jsem před závodem…“</i></p></div><div class=\"rule\"><p>👧 <i>„Víš, proč parfém nikdy nevyhraje na schovávanou?“</i><br>🧒 <i>„Proč?“</i><br>👧 <i>„Protože ho každý hned ucítí!“</i></p></div><p class=\"cz\">Napiš si vtip na papír: kdo co říká a v jakém pořadí.</p>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>2. Scéna a postavy</h3><p>Otevři Scratch a založ nový projekt (<b>Soubor → Nový</b>).</p><p>Dole vpravo klepni na <b>Vybrat pozadí</b> a vyber kulisu.</p><p>Klepni na <b>Vyber postavu</b> a přidej dva herce. Kocoura, který tam už je, můžeš smazat: pravé tlačítko myši → <b>smazat</b>.</p>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>3. Rozestav herce</h3><p>Na scéně postavy přetáhni myší tam, kde mají stát. Nedávej je moc blízko k sobě, ať se bubliny nepřekrývají.</p>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>4. První postava mluví</h3><div class=\"scr\"><b class=\"kdo\">první postava</b><span class=\"blk ud hat\">po kliknutí na <i class=\"fl\">⚑</i></span><span class=\"blk vz\">bublina <i class=\"in\">první věta vtipu</i> <i class=\"in\">3</i> sekund</span></div><p>Klepni dole vpravo na první postavu. Ze žluté skupiny <b>Události</b> přetáhni klobouček s vlajkou. Z fialové skupiny <b>Vzhled</b> přicvakni pod něj bublinu se sekundami. Přepiš text.</p><p class=\"cz\">Dlouhou větu nikdo nepřečte za 2 sekundy. Dej jí 3 nebo 4.</p>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>5. Předej slovo</h3><div class=\"scr\"><b class=\"kdo\">první postava</b><span class=\"blk ud hat\">po kliknutí na <i class=\"fl\">⚑</i></span><span class=\"blk vz\">bublina <i class=\"in\">první věta vtipu</i> <i class=\"in\">3</i> sekund</span><span class=\"blk ud\">vyšli zprávu <i class=\"dd\">druhá</i></span></div><div class=\"scr\"><b class=\"kdo\">druhá postava</b><span class=\"blk ud hat\">po obdržení zprávy <i class=\"dd\">druhá</i></span><span class=\"blk vz\">bublina <i class=\"in\">odpověď</i> <i class=\"in\">2</i> sekund</span></div><p>Pod bublinu první postavy dej <b>vyšli zprávu</b> a vytvoř <b>Novou zprávu</b>. Pak klepni dole vpravo na druhou postavu a začni její scénář kloboučkem <b>po obdržení zprávy</b>.</p>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>6. Pointa</h3><div class=\"scr\"><b class=\"kdo\">postava, která se směje</b><span class=\"blk ud hat\">po obdržení zprávy <i class=\"dd\">smích</i></span><span class=\"blk vz\">změň kostým na <i class=\"dd\">kostým2</i></span><span class=\"blk zv\">začni hrát zvuk <i class=\"dd\">zvuk</i></span></div><p>Takhle si postavy předávají slovo, dokud nezazní pointa. Po pointě vyšli zprávu „smích“ a přidej ozdobu: kostým, zvuk nebo jiné pozadí.</p>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>7. Úklid</h3><div class=\"scr\"><b class=\"kdo\">postava, která se mění</b><span class=\"blk ud hat\">po kliknutí na <i class=\"fl\">⚑</i></span><span class=\"blk vz\">změň kostým na <i class=\"dd\">kostým1</i></span><span class=\"blk vz\">přepni pozadí na <i class=\"dd\">pozadí1</i></span></div><p>Každé postavě, která se ve vtipu změní, dej pod vlajku <b>úklid</b>: vrať jí první kostým. Když měníš pozadí, vrať i pozadí.</p><p class=\"cz\">U první postavy dej úklid hned pod vlajku, nad první bublinu.</p>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>8. Test jako detektiv</h3><p>Klepni na zelenou vlajku a sleduj:</p><p>✔️ Mluví postavy <b>po sobě</b>, ne najednou?<br>✔️ Dá se každá bublina v klidu přečíst?<br>✔️ Zmizí všechny bubliny?<br>✔️ Přijde pointa?</p><p>Pak klepni na vlajku <b>ještě jednou</b>. Začíná vtip pořád stejně?</p><p class=\"cz\">Když něco nesedí, mrkni do lekce Pointa a úklid, na část s detektivem.</p>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>9. Ulož si to</h3><p>Když jsi ve Scratchi [[přihlášená|přihlášený]], klepni na <b>Uložit teď</b>. Jinak <b>Soubor → Ulož do svého počítače</b>.</p><p>Projekt pojmenuj tak, ať ho najdeš, třeba <b>Vtip Labradabra</b>.</p>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>Hotovo 🎉</h3><p>[[Postavila|Postavil]] jsi celý vtip: postavy, bubliny, zprávy, pointu i úklid. Ukaž ho doma někomu a sleduj, jestli se zasměje.</p>"
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "id": "pr-detektiv",
+   "title": "Detektiv: najdi chybu",
+   "cz": "Rychlé opakování všeho",
+   "e": "🔍",
+   "ex": [
+    {
+     "t": "mc",
+     "q": "Obě postavy mluví najednou. Kde je chyba?<div class=\"scr\"><b class=\"kdo\">🐶 Pes</b><span class=\"blk ud hat\">po kliknutí na <i class=\"fl\">⚑</i></span><span class=\"blk vz\">bublina <i class=\"in\">Víš, který pes umí kouzlit?</i> <i class=\"in\">2</i> sekund</span></div><div class=\"scr\"><b class=\"kdo\">🐱 Kočka</b><span class=\"blk ud hat\">po kliknutí na <i class=\"fl\">⚑</i></span><span class=\"blk vz\">bublina <i class=\"in\">Nevím. Který?</i> <i class=\"in\">2</i> sekund</span></div>",
+     "opts": [
+      "Kočka nečeká a nedostala žádnou zprávu",
+      "Bubliny jsou moc krátké",
+      "Chybí pozadí"
+     ],
+     "a": "Kočka nečeká a nedostala žádnou zprávu",
+     "why": "Kdy začíná kočka? A kdy by začít měla?"
+    },
+    {
+     "t": "mc",
+     "q": "Pes posílá zprávu „kocka“, kočka čeká na zprávu „kočka“ a nic neřekne. Proč?",
+     "opts": [
+      "Zprávy se jmenují jinak, chybí háček",
+      "Kočka stojí moc daleko",
+      "Pes mluví moc krátce"
+     ],
+     "a": "Zprávy se jmenují jinak, chybí háček",
+     "why": "Porovnej názvy zpráv písmenko po písmenku."
+    },
+    {
+     "t": "num",
+     "form": "int",
+     "q": "Postava A mluví 3 sekundy. Postava B má počkat, až A domluví. Kolik sekund čeká B na začátku?",
+     "a": [
+      3
+     ],
+     "why": "B čeká stejně dlouho, jako mluví A."
+    },
+    {
+     "t": "order",
+     "q": "Poskládej celý první psí scénář: úklid, otázka a předání slova.",
+     "a": [
+      "ud|po kliknutí na ⚑",
+      "vz|změň kostým na [normální]",
+      "vz|bublina {Víš, který pes umí kouzlit?} {2} sekund",
+      "ud|vyšli zprávu [kočka]"
+     ],
+     "why": "Úklid je hned pod vlajkou, zpráva až na konci."
+    },
+    {
+     "t": "mc",
+     "q": "Bublina zmizí dřív, než ji stihneš přečíst. Co uděláš?",
+     "opts": [
+      "Zvýším v bublině počet sekund",
+      "Smažu vlajku",
+      "Přidám další postavu"
+     ],
+     "a": "Zvýším v bublině počet sekund",
+     "why": "Kde se nastavuje, jak dlouho bublina svítí?"
+    },
+    {
+     "t": "mc",
+     "q": "Kterým blokem postava řekne větu a scénář počká, než domluví?",
+     "opts": [
+      "bublina … 2 sekund",
+      "bublina …",
+      "vyšli zprávu …"
+     ],
+     "a": "bublina … 2 sekund",
+     "why": "Hledej blok se sekundami."
+    },
+    {
+     "t": "mc",
+     "q": "Jakým blokem začíná scénář, který má počkat na zprávu?",
+     "opts": [
+      "po obdržení zprávy …",
+      "po kliknutí na ⚑",
+      "vyšli zprávu …"
+     ],
+     "a": "po obdržení zprávy …",
+     "why": "Je to klobouček, který čeká na povel od jiné postavy."
+    }
+   ]
+  }
+ ]
+}
