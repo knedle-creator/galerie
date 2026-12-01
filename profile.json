@@ -10,9 +10,11 @@
   "nz": "🥝",
   "mat7": "🍕",
   "fyz7": "🛶",
-  "vzn": "🌏"
+  "vzn": "🌏",
+  "inf7": "💻"
  },
  "courseOrder": [
+  "inf7",
   "harmonize2",
   "nz",
   "mat7",
@@ -31,6 +33,15 @@
    ],
    "cz": "Nový Zéland napříč předměty: zeměpis, příroda, obloha i matika.",
    "from": "2026-12-09"
+  },
+  {
+   "id": "inf",
+   "title": "Informatika",
+   "e": "💻",
+   "courses": [
+    "inf7"
+   ],
+   "cz": "Scratch: postavy, bubliny, zprávy a vtip krok za krokem."
   },
   {
    "id": "en",
