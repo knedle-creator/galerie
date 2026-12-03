@@ -181,16 +181,11 @@ body.big .dig{font-size:min(46vh,34vw)}
         <p class="spst" id="spst" role="status"></p>
       </section>
 
-      <section>
-        <h2><label for="ex-in">Cviky</label></h2>
-        <textarea id="ex-in" rows="9"></textarea>
-        <p class="note">Ukázkové cviky, přepiš si je. Jeden řádek = jeden interval. Když je cviků míň než intervalů, jedou znovu od začátku. Prázdné pole = bez názvů.</p>
-      </section>
 
       <section>
         <h2>Zvuk</h2>
         <label class="tg"><input type="checkbox" id="beep"> Pípání (3, 2, 1 a změna úseku)</label>
-        <label class="tg"><input type="checkbox" id="voice"> Hlas česky (název cviku, pauza)</label>
+        <label class="tg"><input type="checkbox" id="voice"> Hlas česky (Start, Pauza, Konec série)</label>
         <label class="rg" for="vol">Hlasitost pípání<input type="range" id="vol" min="0.1" max="1" step="0.05"></label>
         <p class="note">Na iPhonu vypni tichý režim, jinak pípání neuslyšíš.</p>
       </section>
@@ -212,11 +207,13 @@ const PRE={
 };
 const F=[['prep','Příprava','s',5,0,300],['work','Cvičení','s',5,1,900],['rest','Odpočinek','s',5,0,900],['n','Intervalů v kole','×',1,1,40],['rounds','Počet kol','×',1,1,30],['rr','Pauza mezi koly','s',15,0,1800]];
 const EX0='Dřepy\nKliky\nBěh v kliku (kolena k hrudníku)\nVýpady\nPrkno\nSkoky snožmo přes čáru\nSedy-lehy\nAngličáky';
-const DEF={prep:10,work:20,rest:10,n:8,rounds:1,rr:60,beep:true,voice:false,vol:.8,sp:'',mode:'always',shuf:false,cid:DEFAULT_CID,dev:'',devName:'',ex:EX0};
+const DEF={prep:10,work:20,rest:10,n:8,rounds:1,rr:60,beep:true,voice:true,vmig:1,vol:.8,sp:'',mode:'always',shuf:false,cid:DEFAULT_CID,dev:'',devName:'',ex:EX0};
 const LAB={prep:'Připravit',work:'Cvič!',rest:'Odpočinek',round:'Pauza mezi koly'};
-let S=Object.assign({},DEF);
-try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+let S=Object.assign({},DEF),S0={};
+try{S0=JSON.parse(localStorage.getItem(KEY)||'{}')||{};Object.assign(S,S0)}catch(e){}
 if(!S.cid&&DEFAULT_CID)S.cid=DEFAULT_CID;
+if(S0.vmig!==1){S.voice=true;S.vmig=1}
+S.ex='';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 const fmtT=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -236,7 +233,7 @@ function mk(){
   return a;
 }
 function build(){segs=mk();total=segs.reduce((a,s)=>a+s.d,0);si=0;rem=segs.length?segs[0].d*1000:0;lastG=''}
-const exl=()=>S.ex.split('\n').map(s=>s.trim()).filter(Boolean);
+const exl=()=>[];
 function exName(s){const L=exl();return s&&L.length?L[(s.i-1)%L.length]:''}
 function nextWork(){for(let j=si+1;j<segs.length;j++)if(segs[j].t==='work')return segs[j];return null}
 function left(){let t=rem/1000;for(let j=si+1;j<segs.length;j++)t+=segs[j].d;return t}
@@ -412,11 +409,11 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* ---------- běh ---------- */
 function enter(){
   const s=segs[si];lastSec=Math.ceil(rem/1000);
-  const nw=nextWork(),nn=nw?exName(nw):'';
-  if(s.t==='work'){beep(1320,.5);say(exName(s)||'Cvič')}
-  else if(s.t==='prep'){beep(700,.25);say('Připravit'+(nn?', první '+nn:''))}
-  else if(s.t==='round'){beep(520,.6);say('Pauza mezi koly')}
-  else{beep(520,.5);say('Odpočinek'+(nn?', další '+nn:''))}
+  const v=S.voice;
+  if(s.t==='work'){beep(1320,v?.2:.5);say('Start')}
+  else if(s.t==='prep'){beep(700,.2);say('Připravit')}
+  else if(s.t==='round'){beep(520,v?.2:.6);say('Konec série. Pauza')}
+  else{beep(520,v?.2:.5);say('Pauza')}
   music();
 }
 function adv(){si++;if(si>=segs.length){finish();return false}rem=segs[si].d*1000;enter();return true}
@@ -465,8 +462,8 @@ function render(){
     p=s.t;lab=st==='pause'?'Zastaveno':LAB[p];dig=fmt(Math.ceil(rem/1000));
     pct=Math.min(100,(1-rem/(s.d*1000))*100);
     const nw=nextWork(),nn=nw?exName(nw):'';
-    if(p==='work'){ex=exName(s);nx=nn?'Potom: '+nn:(nw?'':'Poslední interval!')}
-    else{ex=nn?'Další: '+nn:(nw?'Další: interval '+nw.i:'');nx=p==='round'&&nw?'Kolo '+nw.r+' z '+S.rounds+' začíná po pauze':''}
+    if(p==='work'){ex='';nx=nw?'':'Poslední interval!'}
+    else{ex=nw?'Další: interval '+nw.i+'/'+S.n:'';nx=p==='round'&&nw?'Kolo '+nw.r+' z '+S.rounds+' začíná po pauze':''}
     m=['Kolo '+s.r+'/'+S.rounds,'Interval '+Math.max(s.i,1)+'/'+S.n,'Zbývá '+fmtT(Math.ceil(left()))];
   }
   f.dataset.p=p;f.classList.toggle('pz',st==='pause');
@@ -505,8 +502,6 @@ function sync(){
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const p=PRE[b.dataset.p];['prep','work','rest','n','rounds','rr'].forEach(x=>S[x]=p[x]);save();sync()});
 $('sts').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k,d=F.find(x=>x[0]===k);setV(k,S[k]+(+b.dataset.d)*d[3])});
 $('sts').addEventListener('change',e=>{const i=e.target.closest('input[data-k]');if(i)setV(i.dataset.k,i.value)});
-$('ex-in').value=S.ex;
-$('ex-in').addEventListener('input',e=>{S.ex=e.target.value;save();lastG='';render()});
 $('beep').checked=S.beep;$('voice').checked=S.voice;$('vol').value=S.vol;$('mode').value=S.mode;$('shuf').checked=S.shuf;
 $('sp').value=S.sp;$('cid').value=S.cid;$('ru').textContent=RU;
 $('beep').onchange=e=>{S.beep=e.target.checked;save()};
