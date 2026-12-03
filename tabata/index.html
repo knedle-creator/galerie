@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0c2f45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tabata">
 <title>Tabata časovač</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -239,7 +244,7 @@ body.big .dig{font-size:min(46vh,34vw)}
 <script>
 {
 /* Verze časovače: při každé změně ji zvyš, časovač se pak na všech zařízeních sám aktualizuje. */
-const APPV='6.2';
+const APPV='6.3';
 /* Client ID ze Spotify dashboardu. Když ho sem vložíš, nemusíš ho psát na každém zařízení. */
 const DEFAULT_CID='bc6753f74c7d49e5ba12dbed37f4d40d';
 
@@ -707,6 +712,7 @@ async function checkUpdate(){
   }catch(e){}
 }
 setTimeout(checkUpdate,1500);
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 sync();spUI();if(!logged())$('setup').open=true;
 callback().then(()=>{if(logged()){devices(true);npRefresh()}});
