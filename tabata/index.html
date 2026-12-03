@@ -87,6 +87,33 @@ ol{padding-left:22px;margin:6px 0 0}
 ol li{margin:0 0 10px}
 code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:var(--pan);padding:2px 5px;border-radius:6px}
 a{color:inherit}
+.bot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.np{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.24);border-radius:14px;padding:6px;max-width:100%;color:var(--fg)}
+.face[data-p=prep] .np{background:rgba(0,0,0,.1)}
+.np img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:rgba(255,255,255,.15)}
+.np .t{display:block;min-width:0;max-width:230px;line-height:1.2;text-align:left;border:0;background:transparent;color:inherit;padding:0 4px;min-height:44px;font-weight:400;white-space:normal}
+.np .t b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np .t span{display:block;font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{min-height:44px;min-width:44px;padding:0;border:0;background:transparent;color:inherit;border-radius:10px}
+.ib:hover{background:rgba(255,255,255,.18)}
+.ib svg{width:22px;height:22px;fill:currentColor}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:78vh;background:var(--bg);color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35);z-index:20;display:flex;flex-direction:column}
+@media(min-width:900px){.sheet{left:auto;top:16px;right:16px;bottom:16px;width:410px;max-height:none;border-radius:20px}}
+.sh-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 12px 12px 18px;border-bottom:1px solid var(--line)}
+.sh-h h2{font-size:24px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh-h .ib{color:var(--ink)}
+.sh-h .ib:hover{background:var(--pan)}
+.pl{list-style:none;margin:0;padding:6px;overflow:auto}
+.pl button{width:100%;display:grid;grid-template-columns:26px 40px minmax(0,1fr) auto;align-items:center;gap:10px;text-align:left;border:0;border-radius:10px;padding:6px 8px;min-height:54px;background:transparent;font-weight:400;font-size:15px;white-space:normal}
+.pl button:hover{background:var(--pan)}
+.pl button.on{background:color-mix(in srgb,#1db954 24%,transparent)}
+.pl img{width:40px;height:40px;border-radius:6px;object-fit:cover;background:var(--pan)}
+.pl .n{color:var(--mut);font-variant-numeric:tabular-nums;text-align:right;font-size:14px}
+.pl b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl small{display:block;color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .d{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+.shm{padding:16px 18px;color:var(--mut)}
+.shm button{margin-top:10px}
 .mini{position:fixed;top:0;left:0;right:0;z-index:5;display:none;align-items:center;justify-content:space-between;gap:12px;padding:6px 16px;color:#fff;background:var(--deep);font-weight:700;cursor:pointer}
 .mini.show{display:flex}
 .mini[data-p=work]{background:var(--red)}
@@ -106,6 +133,11 @@ body.big .dig{font-size:min(46vh,34vw)}
 </style>
 </head>
 <body>
+<div class="sheet" id="sheet" role="dialog" aria-label="Playlist" hidden>
+  <div class="sh-h"><h2 id="plName">Playlist</h2><button type="button" class="ib" id="plClose" aria-label="Zavřít"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg></button></div>
+  <p class="shm" id="plMsg" hidden></p>
+  <ul class="pl" id="pl"></ul>
+</div>
 <div class="mini" id="mini" data-p="idle"><span id="mLab">Připraveno</span><b id="mDig">0</b></div>
 <div class="wrap">
   <header>
@@ -123,11 +155,20 @@ body.big .dig{font-size:min(46vh,34vw)}
         <div class="ex" id="ex"></div>
         <div class="nx" id="nx"></div>
         <div class="bar"><i id="bar"></i></div>
-        <div class="gates" id="gates" aria-hidden="true"></div>
+        <div class="bot">
+          <div class="gates" id="gates" aria-hidden="true"></div>
+          <div class="np" id="np" hidden>
+            <img id="npImg" alt="">
+            <button type="button" class="t" id="npT" title="Zobrazit playlist"><b id="npName"></b><span id="npArt"></span></button>
+            <button type="button" class="ib" id="npPrev" aria-label="Předchozí skladba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+            <button type="button" class="ib" id="npNext" aria-label="Přeskočit skladbu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+            <button type="button" class="ib" id="npList" aria-label="Zobrazit playlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h13v2H3zm0 5h13v2H3zm0 5h9v2H3zm15-6v8.2A3 3 0 1 0 20 21V12h3V10z"/></svg></button>
+          </div>
+        </div>
       </section>
       <div class="ctl">
         <button id="go" type="button">Start</button>
-        <button id="skip" type="button">Přeskočit</button>
+        <button id="skip" type="button">Další úsek</button>
         <button id="reset" type="button">Reset</button>
         <button id="big" type="button">Velký displej</button>
       </div>
@@ -190,7 +231,7 @@ body.big .dig{font-size:min(46vh,34vw)}
         <label class="tg"><input type="checkbox" id="voice"> Hlas česky (Start, Pauza, Konec série)</label>
         <label class="rg" for="vol">Hlasitost pípání<input type="range" id="vol" min="0.1" max="1" step="0.05"></label>
         <p class="note">Na iPhonu vypni tichý režim, jinak pípání neuslyšíš.</p>
-        <p class="note" id="ver">Verze 5 (3. 12. 2026)</p>
+        <p class="note" id="ver">Verze 6 (4. 12. 2026)</p>
       </section>
     </aside>
   </div>
@@ -271,7 +312,7 @@ function say(t){
 
 /* ---------- Spotify ---------- */
 const SPA='https://api.spotify.com/v1',SPAUTH='https://accounts.spotify.com/authorize',SPTOK='https://accounts.spotify.com/api/token';
-const SCOPE='user-read-playback-state user-modify-playback-state';
+const SCOPE='user-read-playback-state user-modify-playback-state playlist-read-private playlist-read-collaborative';
 const RU=location.origin+location.pathname.replace(/index\.html$/,'');
 const TYP={playlist:'playlist',album:'album',track:'písnička',artist:'interpret'};
 let T={};try{T=JSON.parse(localStorage.getItem(TKEY)||'{}')}catch(e){}
@@ -295,7 +336,7 @@ async function login(){
   try{localStorage.setItem(PKEY,JSON.stringify({v,st:stt}))}catch(e){}
   location.href=SPAUTH+'?'+new URLSearchParams({response_type:'code',client_id:cid,scope:SCOPE,code_challenge_method:'S256',code_challenge:await chal(v),redirect_uri:RU,state:stt});
 }
-function setTok(j){T.at=j.access_token;if(j.refresh_token)T.rt=j.refresh_token;T.exp=Date.now()+((j.expires_in||3600)-60)*1000;saveT()}
+function setTok(j){T.at=j.access_token;if(j.refresh_token)T.rt=j.refresh_token;if(j.scope)T.scope=j.scope;T.exp=Date.now()+((j.expires_in||3600)-60)*1000;saveT()}
 async function callback(){
   const q=new URLSearchParams(location.search);
   if(!q.has('code')&&!q.has('error'))return;
@@ -405,7 +446,7 @@ function music(){
   if(!spReady())return;
   const w=want();if(w===mcur)return;
   const prev=mcur;mcur=w;
-  mq=mq.then(()=>doM(prev,w)).catch(spErr);
+  mq=mq.then(()=>doM(prev,w)).then(()=>npSoon()).catch(spErr);
 }
 function spUI(){
   const L=parseSp(S.sp),v=S.sp.trim();
@@ -418,11 +459,98 @@ function spUI(){
   $('setup').hidden=lg;$('spOk').hidden=!lg;
 }
 
+
+/* ---------- co hraje, přeskočení, playlist ---------- */
+let np=null,npT=null,plData={id:null,items:[],name:''};
+const hasScope=x=>(T.scope||'').split(' ').includes(x);
+const mmss=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const smallImg=a=>{const im=(a&&a.images)||[];return im.length?im[im.length-1].url:''};
+function renderNp(){
+  const box=$('np');
+  if(!logged()||!np||!np.item){box.hidden=true;return}
+  const it=np.item;box.hidden=false;
+  $('npName').textContent=it.name||'';
+  $('npArt').textContent=(it.artists||[]).map(a=>a.name).join(', ')||(it.show&&it.show.name)||'';
+  const src=smallImg(it.album)||smallImg(it);if($('npImg').getAttribute('src')!==src){if(src)$('npImg').src=src;else $('npImg').removeAttribute('src')}
+  if(!$('sheet').hidden)markPl();
+}
+async function npRefresh(){
+  clearTimeout(npT);
+  if(!logged()||document.hidden)return;
+  let wait=30000;
+  try{
+    const j=await api('GET','/me/player');
+    np=j&&j.item?j:null;renderNp();
+    if(np&&np.is_playing&&np.item.duration_ms)wait=Math.min(15000,Math.max(2500,np.item.duration_ms-np.progress_ms+800));
+    else if(st==='run'||st==='pause'||testing||!$('sheet').hidden)wait=8000;
+  }catch(e){}
+  npT=setTimeout(npRefresh,wait);
+}
+function npSoon(){clearTimeout(npT);npT=setTimeout(npRefresh,900)}
+function track(dir){
+  if(!logged())return;
+  mq=mq.then(()=>api('POST','/me/player/'+(dir<0?'previous':'next')+qs())).then(()=>npSoon()).catch(spErr);
+}
+function plMsg(t,btn){const m=$('plMsg');m.textContent=t||'';m.hidden=!t;if(btn){const b=document.createElement('button');b.type='button';b.className='prim';b.textContent='Přihlásit znovu ke Spotify';b.onclick=login;m.append(document.createElement('br'),b)}}
+async function openList(){
+  const sh=$('sheet');sh.hidden=false;$('pl').textContent='';plMsg('');
+  const L=parseSp(S.sp);
+  if(!logged()){$('plName').textContent='Playlist';plMsg('Nejdřív se přihlas ke Spotify (část Hudba ze Spotify).');return}
+  if(!L||L.t!=='playlist'){$('plName').textContent='Playlist';plMsg('Seznam skladeb umím ukázat jen u playlistu. Vlož odkaz na playlist v části Hudba ze Spotify.');return}
+  if(!hasScope('playlist-read-private')){$('plName').textContent='Playlist';plMsg('Aby se tu ukázal seznam skladeb, potřebuje časovač od Spotify jedno nové povolení. Přihlas se prosím znovu, stačí jednou na každém zařízení.',true);return}
+  if(plData.id!==L.id){
+    plMsg('Načítám skladby…');
+    try{
+      const meta=await api('GET','/playlists/'+L.id+'?fields=name').catch(()=>null);
+      const items=[];
+      for(let off=0;off<500;off+=50){
+        const j=await api('GET','/playlists/'+L.id+'/items?limit=50&offset='+off);
+        const arr=(j&&j.items)||[];
+        for(const x of arr){const it=x.item||x.track;if(it&&it.uri&&!it.is_local)items.push({uri:it.uri,name:it.name,art:(it.artists||[]).map(a=>a.name).join(', '),img:smallImg(it.album),dur:it.duration_ms||0})}
+        if(!j||!j.next||arr.length<50)break;
+      }
+      plData={id:L.id,items,name:(meta&&meta.name)||'Playlist'};plMsg('');
+    }catch(e){
+      plMsg(e&&e.code===403?'Spotify seznam nepustil. Ukáže ho jen u playlistů, které jsou tvoje.':'Seznam se nepodařilo načíst, zkus to znovu.');return;
+    }
+  }
+  $('plName').textContent=plData.name;
+  const ul=$('pl');ul.textContent='';
+  plData.items.forEach((t,i)=>{
+    const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.dataset.uri=t.uri;
+    const n=document.createElement('span');n.className='n';n.textContent=i+1;
+    const im=document.createElement('img');im.alt='';im.loading='lazy';if(t.img)im.src=t.img;
+    const tx=document.createElement('span');const bb=document.createElement('b');bb.textContent=t.name;const sm=document.createElement('small');sm.textContent=t.art;tx.append(bb,sm);
+    const d=document.createElement('span');d.className='d';d.textContent=t.dur?mmss(t.dur):'';
+    b.append(n,im,tx,d);b.onclick=()=>playAt(t.uri);li.append(b);ul.append(li);
+  });
+  if(!plData.items.length)plMsg('Playlist je prázdný.');
+  markPl();npRefresh();
+}
+function markPl(){
+  const u=np&&np.item&&np.item.uri;let on=null;
+  document.querySelectorAll('#pl button').forEach(b=>{const m=b.dataset.uri===u;b.classList.toggle('on',m);if(m)on=b});
+  return on;
+}
+function playAt(uri){
+  const L=parseSp(S.sp);if(!L)return;
+  mq=mq.then(async()=>{
+    await api('PUT','/me/player/play'+qs(),{context_uri:'spotify:playlist:'+L.id,offset:{uri}});
+    started=true;if(mcur==='off'||mcur==='stop'||mcur==='err')mcur=st==='run'?'play':mcur;
+    await api('PUT','/me/player/repeat'+qs({state:'context'})).catch(()=>{});
+    const d=curDev();if(baseVol==null)baseVol=d&&d.volume_percent!=null?d.volume_percent:null;
+  }).then(()=>npSoon()).catch(spErr);
+}
+$('npNext').onclick=()=>track(1);
+$('npPrev').onclick=()=>track(-1);
+$('npList').onclick=openList;$('npT').onclick=openList;
+$('plClose').onclick=()=>{$('sheet').hidden=true};
+
 /* ---------- displej nesmí zhasnout ---------- */
 let wl=null;
 async function lock(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
 function unlock(){try{if(wl)wl.release()}catch(e){}wl=null}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&st==='run')lock()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(st==='run')lock();npRefresh()}});
 
 /* ---------- běh ---------- */
 function enter(){
@@ -448,7 +576,8 @@ function go(){
   if(st==='idle'||st==='done'){
     build();if(!segs.length)return;
     if(testing){testing=false;$('test').textContent='Vyzkoušet hudbu'}
-    started=false;mcur='off';low=false;
+    {const L=parseSp(S.sp);started=!!(L&&np&&np.is_playing&&np.context&&np.context.uri==='spotify:'+L.t+':'+L.id);}
+    mcur=started?'play':'off';low=false;
     if(logged()&&!parseSp(S.sp))spMsg('Hudba nepojede: vlož odkaz na playlist.','err');
     else if(!logged()&&S.sp.trim())spMsg('Hudba nepojede: v tomhle prohlížeči ještě nejsi přihlášený ke Spotify (část Hudba ze Spotify).','err');
     st='run';last=performance.now();enter();
@@ -533,7 +662,7 @@ $('sp').addEventListener('input',e=>{S.sp=e.target.value.trim();save();spUI()});
 $('cid').addEventListener('input',e=>{S.cid=e.target.value.trim();save()});
 $('cpru').onclick=async()=>{try{await navigator.clipboard.writeText(RU);$('cpru').textContent='Zkopírováno'}catch(e){const r=document.createRange();r.selectNodeContents($('ru'));const g=getSelection();g.removeAllRanges();g.addRange(r)}};
 $('login').onclick=login;
-$('logout').onclick=()=>{T={};saveT();devs=[];spMsg('Odhlášeno ze Spotify.');spUI()};
+$('logout').onclick=()=>{T={};saveT();devs=[];np=null;renderNp();spMsg('Odhlášeno ze Spotify.');spUI()};
 $('devR').onclick=()=>devices();
 $('dev').onchange=e=>{S.dev=e.target.value;S.devAuto=false;const d=curDev();S.devName=d?d.name:'';save();if(d)spMsg('Hudba pojede na: '+d.name,'ok')};
 $('test').onclick=()=>{
@@ -555,12 +684,13 @@ document.addEventListener('keydown',e=>{
   if(/^(INPUT|TEXTAREA|SELECT|BUTTON|A|SUMMARY)$/.test(e.target.tagName))return;
   if(e.code==='Space'){e.preventDefault();go()}
   else if(e.key==='ArrowRight')skip();
+  else if(e.key==='Escape'&&!$('sheet').hidden)$('sheet').hidden=true;
   else if(e.key==='Escape'&&document.body.classList.contains('big'))$('big').click();
 });
 try{const io=new IntersectionObserver(en=>{faceHidden=!en[0].isIntersecting;render()},{threshold:.15});io.observe($('face'))}catch(e){}
 
 sync();spUI();if(!logged())$('setup').open=true;
-callback().then(()=>{if(logged())devices(true)});
+callback().then(()=>{if(logged()){devices(true);npRefresh()}});
 }
 </script>
 </body>
