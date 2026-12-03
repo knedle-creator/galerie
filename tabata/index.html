@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c2f45">
+<title>Tabata časovač</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Big+Shoulders+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool for a coach in a gym, loud and readable from five metres
+   IDEA a slalom course board: work is the red upstream gate, rest the green downstream gate, intervals are striped gate poles
+   PICTURE the timer face itself, a full colour field with huge digits, a progress pole and a row of gates
+   COLOUR white ground / deep water night; gate red #e1251b, gate green #00975b, water blue #1557d0, start yellow #ffc21a, Spotify green for music state
+   TYPE Big Shoulders Display for digits and titles + Barlow for text
+   LAYOUT laptop: title with presets on top, face left, settings column right; phone: title, face, controls, settings */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1116);--ink:light-dark(#0a1116,#e8eff2);--mut:light-dark(#56626b,#97a7b1);--line:light-dark(#d3dbe0,#26343d);--pan:light-dark(#f1f5f6,#101b22);--red:#e1251b;--grn:#00975b;--blu:#1557d0;--yel:#ffc21a;--deep:#0c2f45;--ok:light-dark(#0b7a3e,#3ddc84);--err:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.dig,.ph,.mini b{font-family:"Big Shoulders Display","Arial Narrow",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(16px,4vw) 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:clamp(34px,4.6vw,46px);line-height:1.05;letter-spacing:-.01em;margin:0;font-weight:900}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.main{display:grid;gap:20px}
+@media(min-width:900px){.main{grid-template-columns:minmax(0,1fr) minmax(320px,400px);align-items:start}.left{position:sticky;top:16px}}
+.face{--fg:#fff;background:var(--deep);color:var(--fg);border-radius:20px;padding:clamp(18px,3vw,32px);min-height:clamp(380px,58vh,580px);display:flex;flex-direction:column;transition:background-color .25s}
+.face[data-p=work]{background:var(--red)}
+.face[data-p=rest]{background:var(--grn)}
+.face[data-p=round]{background:var(--blu)}
+.face[data-p=prep]{background:var(--yel);--fg:#11181c}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
+.ph{font-size:clamp(32px,5vw,54px);font-weight:900;line-height:1}
+.meta{display:flex;gap:6px 16px;flex-wrap:wrap;font-weight:600;font-size:17px;opacity:.92}
+.meta span{white-space:nowrap}
+.dig{font-weight:900;font-size:clamp(120px,21vw,300px);line-height:.85;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:auto 0;padding:14px 0 10px}
+.face.pz .dig{opacity:.5}
+.ex{font-size:clamp(22px,3vw,32px);font-weight:700;line-height:1.15;min-height:1.15em}
+.nx{font-size:17px;opacity:.88;min-height:1.5em}
+.bar{height:12px;border-radius:6px;background:rgba(0,0,0,.22);margin:16px 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--fg);border-radius:6px}
+.gates{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;min-height:34px}
+.g{width:12px;height:34px;border-radius:3px;border:2px solid color-mix(in srgb,var(--fg) 45%,transparent)}
+.g.d{background:var(--fg);border-color:var(--fg)}
+.g.c{border-color:var(--fg);background:repeating-linear-gradient(180deg,var(--fg) 0 6px,transparent 6px 12px)}
+.ctl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.mst{margin:10px 2px 0;font-size:15px;font-weight:600;color:var(--mut);min-height:1.5em}
+.mst.ok,.spst.ok{color:var(--ok)}
+.mst.err,.spst.err{color:var(--err)}
+button,.btn{font:inherit;font-weight:700;font-size:17px;min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+button:hover,.btn:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+#go{flex:1 1 200px;background:var(--ink);color:var(--bg);border-color:var(--ink);font-size:21px}
+.prim{background:#1db954;border-color:#1db954;color:#06140b}
+.chip{min-height:44px;padding:0 14px;font-size:15px;border-radius:999px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pan{background:var(--pan);border-radius:20px;padding:20px;display:grid;gap:28px}
+h2{font-size:26px;font-weight:900;margin:0 0 8px;line-height:1.1}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.st label{font-weight:600;line-height:1.2}
+.st small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.sr{display:flex;align-items:stretch;border:2px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.sr button{border:0;border-radius:0;min-width:44px;min-height:44px;padding:0;font-size:24px;background:transparent}
+.sr input{width:58px;border:0;background:transparent;color:var(--ink);font:700 20px Barlow,sans-serif;text-align:center;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.sr input::-webkit-inner-spin-button,.sr input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.sr span{align-self:center;color:var(--mut);font-size:14px;width:14px}
+textarea,input[type=text],select{width:100%;font:16px/1.4 Barlow,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+select{min-height:48px}
+textarea{resize:vertical}
+.lb{display:block;font-weight:600;margin:14px 0 4px}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0}
+.spst{font-size:15px;font-weight:600;margin:6px 0 0;color:var(--mut)}
+.tg{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--ink)}
+.rg{display:grid;gap:2px;margin-top:6px;font-weight:600}
+input[type=range]{width:100%;height:32px;accent-color:var(--red)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.row select{flex:1 1 180px;width:auto}
+details{margin-top:14px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:4px 14px 14px}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+ol{padding-left:22px;margin:6px 0 0}
+ol li{margin:0 0 10px}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:var(--pan);padding:2px 5px;border-radius:6px}
+a{color:inherit}
+.mini{position:fixed;top:0;left:0;right:0;z-index:5;display:none;align-items:center;justify-content:space-between;gap:12px;padding:6px 16px;color:#fff;background:var(--deep);font-weight:700;cursor:pointer}
+.mini.show{display:flex}
+.mini[data-p=work]{background:var(--red)}
+.mini[data-p=rest]{background:var(--grn)}
+.mini[data-p=round]{background:var(--blu)}
+.mini[data-p=prep]{background:var(--yel);color:#11181c}
+.mini span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini b{font-size:32px;font-weight:900;font-variant-numeric:tabular-nums}
+body.big header,body.big .pan,body.big .mini{display:none!important}
+body.big .wrap{max-width:none;padding:12px;height:100%;display:flex;flex-direction:column}
+body.big .main{display:flex;flex-direction:column;flex:1;min-height:0}
+body.big .left{display:flex;flex-direction:column;flex:1;min-height:0;position:static}
+body.big .face{flex:1;min-height:0}
+body.big .dig{font-size:min(46vh,34vw)}
+@media(prefers-reduced-motion:reduce){.face{transition:none}}
+@media(max-width:600px){.dig{font-size:clamp(110px,34vw,200px)}.face{min-height:400px}}
+</style>
+</head>
+<body>
+<div class="mini" id="mini" data-p="idle"><span id="mLab">Připraveno</span><b id="mDig">0</b></div>
+<div class="wrap">
+  <header>
+    <h1>Tabata časovač</h1>
+    <div class="chips" id="chips" role="group" aria-label="Předvolby"></div>
+  </header>
+  <div class="main">
+    <div class="left">
+      <section class="face" id="face" data-p="idle" aria-label="Časovač">
+        <div class="top">
+          <div class="ph" id="ph" aria-live="polite">Připraveno</div>
+          <div class="meta"><span id="m1"></span><span id="m2"></span><span id="m3"></span></div>
+        </div>
+        <div class="dig" id="dig">0</div>
+        <div class="ex" id="ex"></div>
+        <div class="nx" id="nx"></div>
+        <div class="bar"><i id="bar"></i></div>
+        <div class="gates" id="gates" aria-hidden="true"></div>
+      </section>
+      <div class="ctl">
+        <button id="go" type="button">Start</button>
+        <button id="skip" type="button">Přeskočit</button>
+        <button id="reset" type="button">Reset</button>
+        <button id="big" type="button">Velký displej</button>
+      </div>
+      <p class="mst" id="mst" role="status"></p>
+    </div>
+
+    <aside class="pan">
+      <section>
+        <h2>Nastavení</h2>
+        <div id="sts"></div>
+        <p class="note" id="rn" hidden>Změny časů se projeví po Resetu.</p>
+      </section>
+
+      <section>
+        <h2>Hudba ze Spotify</h2>
+        <label class="lb" for="sp" style="margin-top:0">Odkaz na playlist</label>
+        <input type="text" id="sp" placeholder="https://open.spotify.com/playlist/…" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <p class="note" id="spl"></p>
+
+        <details id="setup">
+          <summary>Jednorázové propojení se Spotify</summary>
+          <ol>
+            <li>Otevři <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a>, přihlas se svým účtem Spotify a klikni na <b>Create app</b>.</li>
+            <li>Název třeba <i>Tabata časovač</i>, popis libovolný. Do <b>Redirect URIs</b> vlož přesně tuhle adresu a klikni <b>Add</b>:<br><code id="ru"></code> <button type="button" id="cpru" style="min-height:36px;font-size:14px;padding:0 10px;margin-top:4px">Kopírovat</button></li>
+            <li>Zaškrtni <b>Web API</b>, odsouhlas podmínky a dej <b>Save</b>.</li>
+            <li>Na stránce appky zkopíruj <b>Client ID</b> a vlož ho sem:
+              <input type="text" id="cid" placeholder="Client ID (32 znaků)" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-top:6px"></li>
+            <li><button type="button" id="login" class="prim">Přihlásit ke Spotify</button></li>
+          </ol>
+          <p class="note">Na každém zařízení (telefon, Mac) se přihlásíš jednou. Kdyby Spotify hlásil, že účet není povolený, přidej v appce na dashboardu v <b>User Management</b> svůj e-mail ze Spotify.</p>
+        </details>
+
+        <div id="spOk" hidden>
+          <label class="lb" for="dev">Hrát na zařízení</label>
+          <div class="row" style="margin-top:0">
+            <select id="dev"></select>
+            <button type="button" id="devR">Obnovit</button>
+          </div>
+          <p class="note">Zařízení se objeví, když máš na něm otevřenou aplikaci Spotify.</p>
+          <label class="lb" for="mode">V odpočinku a pauze mezi koly</label>
+          <select id="mode">
+            <option value="always">Hudba hraje dál</option>
+            <option value="duck">Hudbu ztišit (umí Mac, iPhone ne)</option>
+            <option value="stop">Hudbu zastavit</option>
+          </select>
+          <label class="tg" style="margin-top:6px"><input type="checkbox" id="shuf"> Zamíchat skladby</label>
+          <div class="row">
+            <button type="button" id="test">Vyzkoušet hudbu</button>
+            <button type="button" id="logout">Odhlásit</button>
+          </div>
+        </div>
+        <p class="spst" id="spst" role="status"></p>
+      </section>
+
+      <section>
+        <h2><label for="ex-in">Cviky</label></h2>
+        <textarea id="ex-in" rows="9"></textarea>
+        <p class="note">Ukázkové cviky, přepiš si je. Jeden řádek = jeden interval. Když je cviků míň než intervalů, jedou znovu od začátku. Prázdné pole = bez názvů.</p>
+      </section>
+
+      <section>
+        <h2>Zvuk</h2>
+        <label class="tg"><input type="checkbox" id="beep"> Pípání (3, 2, 1 a změna úseku)</label>
+        <label class="tg"><input type="checkbox" id="voice"> Hlas česky (název cviku, pauza)</label>
+        <label class="rg" for="vol">Hlasitost pípání<input type="range" id="vol" min="0.1" max="1" step="0.05"></label>
+        <p class="note">Na iPhonu vypni tichý režim, jinak pípání neuslyšíš.</p>
+      </section>
+    </aside>
+  </div>
+</div>
+<script>
+{
+/* Client ID ze Spotify dashboardu. Když ho sem vložíš, nemusíš ho psát na každém zařízení. */
+const DEFAULT_CID='';
+
+const $=id=>document.getElementById(id);
+const KEY='tabata-casovac-v2',TKEY='tabata-spotify-token',PKEY='tabata-spotify-pkce';
+const PRE={
+  tabata:{l:'Tabata 20/10 ×8',prep:10,work:20,rest:10,n:8,rounds:1,rr:60},
+  tab3:{l:'Tabata ×3 kola',prep:10,work:20,rest:10,n:8,rounds:3,rr:60},
+  kruh:{l:'Kruháč 40/20',prep:10,work:40,rest:20,n:8,rounds:3,rr:90},
+  t30:{l:'30/30 ×6',prep:10,work:30,rest:30,n:6,rounds:2,rr:60}
+};
+const F=[['prep','Příprava','s',5,0,300],['work','Cvičení','s',5,1,900],['rest','Odpočinek','s',5,0,900],['n','Intervalů v kole','×',1,1,40],['rounds','Počet kol','×',1,1,30],['rr','Pauza mezi koly','s',15,0,1800]];
+const EX0='Dřepy\nKliky\nBěh v kliku (kolena k hrudníku)\nVýpady\nPrkno\nSkoky snožmo přes čáru\nSedy-lehy\nAngličáky';
+const DEF={prep:10,work:20,rest:10,n:8,rounds:1,rr:60,beep:true,voice:false,vol:.8,sp:'',mode:'always',shuf:false,cid:DEFAULT_CID,dev:'',devName:'',ex:EX0};
+const LAB={prep:'Připravit',work:'Cvič!',rest:'Odpočinek',round:'Pauza mezi koly'};
+let S=Object.assign({},DEF);
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(!S.cid&&DEFAULT_CID)S.cid=DEFAULT_CID;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const fmtT=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const fmt=s=>s<60?String(s):fmtT(s);
+const kol=n=>n===1?'kolo':(n<5?'kola':'kol');
+
+let segs=[],si=0,rem=0,st='idle',last=0,tm=null,lastSec=-1,total=0,lastG='',faceHidden=false;
+
+function mk(){
+  const a=[],N=S.n,R=S.rounds;
+  if(S.prep>0)a.push({t:'prep',d:S.prep,r:1,i:0});
+  for(let r=1;r<=R;r++)for(let i=1;i<=N;i++){
+    a.push({t:'work',d:S.work,r,i});
+    if(i<N){if(S.rest>0)a.push({t:'rest',d:S.rest,r,i})}
+    else if(r<R){if(S.rr>0)a.push({t:'round',d:S.rr,r,i});else if(S.rest>0)a.push({t:'rest',d:S.rest,r,i})}
+  }
+  return a;
+}
+function build(){segs=mk();total=segs.reduce((a,s)=>a+s.d,0);si=0;rem=segs.length?segs[0].d*1000:0;lastG=''}
+const exl=()=>S.ex.split('\n').map(s=>s.trim()).filter(Boolean);
+function exName(s){const L=exl();return s&&L.length?L[(s.i-1)%L.length]:''}
+function nextWork(){for(let j=si+1;j<segs.length;j++)if(segs[j].t==='work')return segs[j];return null}
+function left(){let t=rem/1000;for(let j=si+1;j<segs.length;j++)t+=segs[j].d;return t}
+
+/* ---------- pípání a hlas ---------- */
+let ac=null;
+function ensureAudio(){
+  try{
+    if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
+      ac=new(window.AudioContext||window.webkitAudioContext)()}
+    if(ac.state==='suspended')ac.resume();
+  }catch(e){}
+}
+function beep(f,d,at){
+  if(!S.beep||!ac)return;
+  try{
+    const t=ac.currentTime+(at||0),o=ac.createOscillator(),g=ac.createGain(),v=S.vol*.35;
+    o.type='square';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);
+    g.gain.setValueAtTime(v,t+d-.03);g.gain.linearRampToValueAtTime(0,t+d);
+    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.05);
+  }catch(e){}
+}
+function say(t){
+  if(!S.voice||!t||!('speechSynthesis' in window))return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='cs-CZ';
+    const v=speechSynthesis.getVoices().find(v=>/^cs/i.test(v.lang));if(v)u.voice=v;u.rate=1.05;speechSynthesis.speak(u)}catch(e){}
+}
+
+/* ---------- Spotify ---------- */
+const SPA='https://api.spotify.com/v1',SPAUTH='https://accounts.spotify.com/authorize',SPTOK='https://accounts.spotify.com/api/token';
+const SCOPE='user-read-playback-state user-modify-playback-state';
+const RU=location.origin+location.pathname.replace(/index\.html$/,'');
+const TYP={playlist:'playlist',album:'album',track:'písnička',artist:'interpret'};
+let T={};try{T=JSON.parse(localStorage.getItem(TKEY)||'{}')}catch(e){}
+const saveT=()=>{try{localStorage.setItem(TKEY,JSON.stringify(T))}catch(e){}};
+let devs=[],mcur='off',mq=Promise.resolve(),started=false,low=false,baseVol=null,testing=false,refr=null;
+
+function parseSp(v){
+  v=(v||'').trim();
+  const m=v.match(/open\.spotify\.com\/(?:intl-[a-z]{2}(?:-[a-z]{2})?\/)?(playlist|album|track|artist)\/([A-Za-z0-9]{10,})/i)||v.match(/^spotify:(playlist|album|track|artist):([A-Za-z0-9]{10,})/i);
+  return m?{t:m[1].toLowerCase(),id:m[2]}:null;
+}
+const logged=()=>!!(T.rt&&S.cid.trim());
+const spReady=()=>logged()&&!!parseSp(S.sp);
+function spMsg(t,k){for(const id of ['mst','spst']){const el=$(id);el.textContent=t||'';el.className=(id==='mst'?'mst':'spst')+(k?' '+k:'')}}
+function rnd(n){const a=new Uint8Array(n);crypto.getRandomValues(a);const c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~';return Array.from(a,x=>c[x%c.length]).join('')}
+async function chal(v){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return btoa(String.fromCharCode(...new Uint8Array(h))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function login(){
+  const cid=S.cid.trim();
+  if(!/^[0-9a-f]{32}$/i.test(cid)){spMsg('Nejdřív vlož Client ID ze Spotify dashboardu (32 znaků).','err');$('cid').focus();return}
+  const v=rnd(64),stt=rnd(16);
+  try{localStorage.setItem(PKEY,JSON.stringify({v,st:stt}))}catch(e){}
+  location.href=SPAUTH+'?'+new URLSearchParams({response_type:'code',client_id:cid,scope:SCOPE,code_challenge_method:'S256',code_challenge:await chal(v),redirect_uri:RU,state:stt});
+}
+function setTok(j){T.at=j.access_token;if(j.refresh_token)T.rt=j.refresh_token;T.exp=Date.now()+((j.expires_in||3600)-60)*1000;saveT()}
+async function callback(){
+  const q=new URLSearchParams(location.search);
+  if(!q.has('code')&&!q.has('error'))return;
+  history.replaceState(null,'',RU);
+  if(q.get('error')){spMsg('Přihlášení ke Spotify se nepovedlo ('+q.get('error')+').','err');return}
+  let pk={};try{pk=JSON.parse(localStorage.getItem(PKEY)||'{}')}catch(e){}
+  if(!pk.v||q.get('state')!==pk.st){spMsg('Přihlášení se nepovedlo, zkus to znovu.','err');return}
+  try{
+    const r=await fetch(SPTOK,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'authorization_code',code:q.get('code'),redirect_uri:RU,client_id:S.cid.trim(),code_verifier:pk.v})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){spMsg('Spotify přihlášení odmítl ('+(j.error_description||j.error||r.status)+').','err');return}
+    setTok(j);try{localStorage.removeItem(PKEY)}catch(e){}
+    spMsg('Spotify je připojený.','ok');spUI();devices();
+  }catch(e){spMsg('Bez internetu se ke Spotify nepřihlásím.','err')}
+}
+async function token(){
+  if(T.at&&Date.now()<T.exp)return T.at;
+  if(!T.rt)return null;
+  if(!refr)refr=(async()=>{
+    try{
+      const r=await fetch(SPTOK,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'refresh_token',refresh_token:T.rt,client_id:S.cid.trim()})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok){if(r.status===400||r.status===401){T={};saveT();spUI()}return null}
+      setTok(j);return T.at;
+    }catch(e){throw{code:'net'}}finally{refr=null}
+  })();
+  return refr;
+}
+async function api(m,path,body,again){
+  const t=await token();if(!t)throw{code:'login'};
+  const h={Authorization:'Bearer '+t};if(body)h['Content-Type']='application/json';
+  let r;try{r=await fetch(SPA+path,{method:m,headers:h,body:body?JSON.stringify(body):undefined})}catch(e){throw{code:'net'}}
+  if(r.status===401&&!again){T.exp=0;return api(m,path,body,true)}
+  const tx=await r.text().catch(()=>'');let j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
+  if(!r.ok)throw{code:r.status,reason:j&&j.error?(j.error.reason||j.error.message||''):''};
+  return j;
+}
+const qs=o=>{const p=new URLSearchParams(o||{});if(S.dev)p.set('device_id',S.dev);const s=p.toString();return s?'?'+s:''};
+const curDev=()=>devs.find(d=>d.id===S.dev);
+function spErr(e){
+  const c=e&&e.code;let t='Spotify neodpověděl, zkus to znovu.';
+  if(c==='login')t='Přihlas se ke Spotify (část Hudba ze Spotify).';
+  else if(c==='net')t='Bez internetu, hudbu teď neovládám.';
+  else if(c===404)t='Spotify nenašel zařízení. Otevři aplikaci Spotify a klikni na Obnovit.';
+  else if(c===403&&/PREMIUM/i.test(e.reason||''))t='Ovládání hudby potřebuje Spotify Premium.';
+  else if(c===403)t='Spotify příkaz odmítl ('+(e.reason||'403')+').';
+  else if(c===429)t='Spotify chce chvíli klid, zkus to za minutu.';
+  spMsg(t,'err');mcur='err';
+}
+async function devices(quiet){
+  if(!logged())return;
+  try{
+    const j=await api('GET','/me/player/devices');devs=(j&&j.devices)||[];
+    let d=curDev()||devs.find(x=>x.name===S.devName)||devs.find(x=>x.is_active)||devs[0];
+    if(d){S.dev=d.id;S.devName=d.name}else{S.dev=''}
+    save();renderDevs();
+    if(!devs.length)spMsg('Žádné zařízení. Otevři aplikaci Spotify na telefonu nebo Macu a klikni na Obnovit.','err');
+    else if(!quiet)spMsg('Spotify je připojený, hudba pojede na: '+(d?d.name:''),'ok');
+  }catch(e){spErr(e)}
+}
+function renderDevs(){
+  const sel=$('dev');sel.textContent='';
+  if(!devs.length){const o=document.createElement('option');o.value='';o.textContent='Žádné zařízení';sel.append(o);return}
+  devs.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.name+(d.is_active?' (právě hraje)':'');if(d.id===S.dev)o.selected=true;sel.append(o)});
+}
+async function spPlay(){
+  const L=parseSp(S.sp);if(!L)throw{code:'link'};
+  const body=L.t==='track'?{uris:['spotify:track:'+L.id]}:{context_uri:'spotify:'+L.t+':'+L.id};
+  try{await api('PUT','/me/player/play'+qs(),body)}
+  catch(e){if(e.code===404){await devices(true);if(!S.dev)throw e;await api('PUT','/me/player/play'+qs(),body)}else throw e}
+  await api('PUT','/me/player/repeat'+qs({state:L.t==='track'?'track':'context'})).catch(()=>{});
+  if(L.t!=='track'){
+    await api('PUT','/me/player/shuffle'+qs({state:S.shuf?'true':'false'})).catch(()=>{});
+    if(S.shuf)await api('POST','/me/player/next'+qs()).catch(()=>{});
+  }
+  const d=curDev();baseVol=d&&d.volume_percent!=null?d.volume_percent:null;low=false;
+  spMsg('Hudba hraje na: '+(d?d.name:'Spotify'),'ok');
+}
+const canDuck=()=>{const d=curDev();return !!(d&&d.supports_volume&&baseVol!=null)};
+async function setVol(v){if(canDuck())await api('PUT','/me/player/volume'+qs({volume_percent:Math.max(0,Math.min(100,Math.round(v)))})).catch(()=>{})}
+function want(){
+  if(st!=='run'||!segs[si])return'stop';
+  const p=segs[si].t;
+  if(p==='rest'||p==='round'){if(S.mode==='stop')return'stop';if(S.mode==='duck'&&canDuck())return'duck'}
+  return'play';
+}
+async function doM(prev,w){
+  if(w==='stop'){if(started)await api('PUT','/me/player/pause'+qs()).catch(e=>{if(e.code!==403)throw e});return}
+  if(!started){await spPlay();started=true}
+  else if(prev!=='play'&&prev!=='duck')await api('PUT','/me/player/play'+qs()).catch(e=>{if(e.code!==403)throw e});
+  if(w==='duck'&&!low){await setVol(baseVol*.3);low=true}
+  else if(w==='play'&&low){await setVol(baseVol);low=false}
+}
+function music(){
+  if(!spReady())return;
+  const w=want();if(w===mcur)return;
+  const prev=mcur;mcur=w;
+  mq=mq.then(()=>doM(prev,w)).catch(spErr);
+}
+function spUI(){
+  const L=parseSp(S.sp),v=S.sp.trim();
+  let t='V aplikaci Spotify: u playlistu tři tečky, Sdílet, Kopírovat odkaz.',k='';
+  if(L){t='Odkaz je v pořádku: '+TYP[L.t]+'.';k='ok'}
+  else if(/spotify\.link|spoti\.fi/i.test(v)){t='Zkrácený odkaz neumím. Otevři ho v prohlížeči a zkopíruj adresu, která začíná open.spotify.com.';k='err'}
+  else if(v){t='Tohle nevypadá jako odkaz ze Spotify.';k='err'}
+  $('spl').textContent=t;$('spl').className='note'+(k?' spst '+k:'');
+  const lg=logged();
+  $('setup').hidden=lg;$('spOk').hidden=!lg;
+}
+
+/* ---------- displej nesmí zhasnout ---------- */
+let wl=null;
+async function lock(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
+function unlock(){try{if(wl)wl.release()}catch(e){}wl=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&st==='run')lock()});
+
+/* ---------- běh ---------- */
+function enter(){
+  const s=segs[si];lastSec=Math.ceil(rem/1000);
+  const nw=nextWork(),nn=nw?exName(nw):'';
+  if(s.t==='work'){beep(1320,.5);say(exName(s)||'Cvič')}
+  else if(s.t==='prep'){beep(700,.25);say('Připravit'+(nn?', první '+nn:''))}
+  else if(s.t==='round'){beep(520,.6);say('Pauza mezi koly')}
+  else{beep(520,.5);say('Odpočinek'+(nn?', další '+nn:''))}
+  music();
+}
+function adv(){si++;if(si>=segs.length){finish();return false}rem=segs[si].d*1000;enter();return true}
+function tick(){
+  const now=performance.now();rem-=now-last;last=now;
+  while(rem<=0&&st==='run'){const over=rem;if(!adv())return;rem+=over}
+  const sec=Math.ceil(rem/1000);
+  if(sec!==lastSec){if(sec>=1&&sec<=3&&segs[si].d>3)beep(880,.12);lastSec=sec}
+  render();
+}
+function go(){
+  ensureAudio();
+  if(st==='run'){pause();return}
+  if(st==='idle'||st==='done'){
+    build();if(!segs.length)return;
+    if(testing){testing=false;$('test').textContent='Vyzkoušet hudbu'}
+    started=false;mcur='off';low=false;
+    if(logged()&&!parseSp(S.sp))spMsg('Hudba nepojede: vlož odkaz na playlist.','err');
+    st='run';last=performance.now();enter();
+  }else{st='run';last=performance.now();music()}
+  clearInterval(tm);tm=setInterval(tick,100);lock();render();
+}
+function pause(){st='pause';clearInterval(tm);try{speechSynthesis.cancel()}catch(e){}music();render()}
+function skip(){if(st!=='run'&&st!=='pause')return;last=performance.now();adv();render()}
+function finish(){
+  clearInterval(tm);st='done';rem=0;
+  beep(880,.15,0);beep(1100,.15,.2);beep(1320,.7,.4);say('Konec. Výborně!');
+  music();if(low)mq=mq.then(()=>{low=false;return setVol(baseVol)}).catch(()=>{});
+  unlock();render();
+}
+function reset(){
+  clearInterval(tm);const was=st;st='idle';try{speechSynthesis.cancel()}catch(e){}
+  build();if(was==='run'||was==='pause')music();
+  if(low)mq=mq.then(()=>{low=false;return setVol(baseVol)}).catch(()=>{});
+  unlock();render();
+}
+
+function render(){
+  const f=$('face'),s=segs[si];
+  let p='idle',lab='Připraveno',dig=fmtT(total),ex='',nx='',m=['','',''],pct=0;
+  if(st==='done'){p='done';lab='Hotovo';dig='0';ex='Výborně!';nx='Odcvičeno '+fmtT(total)+' min.';pct=100}
+  else if(st==='idle'){
+    ex=S.n+' × '+S.work+'/'+S.rest+' s, '+S.rounds+' '+kol(S.rounds);
+    nx='Celkem i s přípravou. Spustíš tlačítkem Start nebo mezerníkem.';
+  }else if(s){
+    p=s.t;lab=st==='pause'?'Zastaveno':LAB[p];dig=fmt(Math.ceil(rem/1000));
+    pct=Math.min(100,(1-rem/(s.d*1000))*100);
+    const nw=nextWork(),nn=nw?exName(nw):'';
+    if(p==='work'){ex=exName(s);nx=nn?'Potom: '+nn:(nw?'':'Poslední interval!')}
+    else{ex=nn?'Další: '+nn:(nw?'Další: interval '+nw.i:'');nx=p==='round'&&nw?'Kolo '+nw.r+' z '+S.rounds+' začíná po pauze':''}
+    m=['Kolo '+s.r+'/'+S.rounds,'Interval '+Math.max(s.i,1)+'/'+S.n,'Zbývá '+fmtT(Math.ceil(left()))];
+  }
+  f.dataset.p=p;f.classList.toggle('pz',st==='pause');
+  $('ph').textContent=lab;$('dig').textContent=dig;$('ex').textContent=ex;$('nx').textContent=nx;
+  $('m1').textContent=m[0];$('m2').textContent=m[1];$('m3').textContent=m[2];
+  $('bar').style.width=pct+'%';
+  let gh='';
+  for(let i=1;i<=S.n;i++){
+    let c='g';
+    if(st==='done')c+=' d';
+    else if(s&&st!=='idle'){if(i<s.i||(i===s.i&&p!=='work'&&p!=='prep'))c+=' d';else if(i===s.i&&p==='work')c+=' c'}
+    gh+='<span class="'+c+'"></span>';
+  }
+  if(gh!==lastG){$('gates').innerHTML=gh;lastG=gh}
+  $('go').textContent=st==='run'?'Pauza':st==='pause'?'Pokračovat':st==='done'?'Znovu':'Start';
+  $('rn').hidden=!(st==='run'||st==='pause');
+  const mi=$('mini');mi.dataset.p=p;$('mLab').textContent=lab+(ex?' · '+ex:'');$('mDig').textContent=dig;
+  mi.classList.toggle('show',faceHidden&&(st==='run'||st==='pause'));
+}
+
+/* ---------- nastavení ---------- */
+$('chips').innerHTML=Object.entries(PRE).map(([k,v])=>'<button type="button" class="chip" data-p="'+k+'" aria-pressed="false">'+v.l+'</button>').join('');
+$('sts').innerHTML=F.map(([k,l,u])=>'<div class="st"><label for="f-'+k+'">'+l+'<small id="h-'+k+'"></small></label><div class="sr"><button type="button" data-k="'+k+'" data-d="-1" aria-label="'+l+' méně">−</button><input id="f-'+k+'" type="number" inputmode="numeric" data-k="'+k+'"><span>'+u+'</span><button type="button" data-k="'+k+'" data-d="1" aria-label="'+l+' více">+</button></div></div>').join('');
+function matchPre(){return Object.keys(PRE).find(k=>['prep','work','rest','n','rounds','rr'].every(x=>PRE[k][x]===S[x]))||''}
+function setV(k,v){
+  const d=F.find(x=>x[0]===k);v=Math.round(+v);if(!isFinite(v))v=S[k];
+  S[k]=Math.min(d[5],Math.max(d[4],v));save();sync();
+}
+function sync(){
+  F.forEach(([k,,u])=>{$('f-'+k).value=S[k];$('h-'+k).textContent=u==='s'&&S[k]>=60?fmtT(S[k])+' min':''});
+  const mp=matchPre();
+  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===mp)));
+  if(st==='idle'||st==='done'){st='idle';build()}
+  render();
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const p=PRE[b.dataset.p];['prep','work','rest','n','rounds','rr'].forEach(x=>S[x]=p[x]);save();sync()});
+$('sts').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k,d=F.find(x=>x[0]===k);setV(k,S[k]+(+b.dataset.d)*d[3])});
+$('sts').addEventListener('change',e=>{const i=e.target.closest('input[data-k]');if(i)setV(i.dataset.k,i.value)});
+$('ex-in').value=S.ex;
+$('ex-in').addEventListener('input',e=>{S.ex=e.target.value;save();lastG='';render()});
+$('beep').checked=S.beep;$('voice').checked=S.voice;$('vol').value=S.vol;$('mode').value=S.mode;$('shuf').checked=S.shuf;
+$('sp').value=S.sp;$('cid').value=S.cid;$('ru').textContent=RU;
+$('beep').onchange=e=>{S.beep=e.target.checked;save()};
+$('voice').onchange=e=>{S.voice=e.target.checked;save();if(S.voice)say('Hlas zapnutý')};
+$('vol').oninput=e=>{S.vol=+e.target.value;save()};
+$('vol').onchange=()=>{ensureAudio();beep(880,.12)};
+$('mode').onchange=e=>{S.mode=e.target.value;save();if(S.mode==='duck'&&logged()&&!(curDev()&&curDev().supports_volume))spMsg('Tohle zařízení ztišit neumí, hudba v pauze pojede dál.','err');music()};
+$('shuf').onchange=e=>{S.shuf=e.target.checked;save()};
+$('sp').addEventListener('input',e=>{S.sp=e.target.value.trim();save();spUI()});
+$('cid').addEventListener('input',e=>{S.cid=e.target.value.trim();save()});
+$('cpru').onclick=async()=>{try{await navigator.clipboard.writeText(RU);$('cpru').textContent='Zkopírováno'}catch(e){const r=document.createRange();r.selectNodeContents($('ru'));const g=getSelection();g.removeAllRanges();g.addRange(r)}};
+$('login').onclick=login;
+$('logout').onclick=()=>{T={};saveT();devs=[];spMsg('Odhlášeno ze Spotify.');spUI()};
+$('devR').onclick=()=>devices();
+$('dev').onchange=e=>{S.dev=e.target.value;const d=curDev();S.devName=d?d.name:'';save();if(d)spMsg('Hudba pojede na: '+d.name,'ok')};
+$('test').onclick=()=>{
+  if(!parseSp(S.sp)){spMsg('Nejdřív vlož odkaz na playlist.','err');$('sp').focus();return}
+  if(st==='run'||st==='pause')return;
+  testing=!testing;$('test').textContent=testing?'Zastavit hudbu':'Vyzkoušet hudbu';
+  mq=mq.then(()=>testing?spPlay():api('PUT','/me/player/pause'+qs()).then(()=>spMsg('Hudba zastavená.')).catch(e=>{if(e.code!==403)throw e})).catch(e=>{testing=false;$('test').textContent='Vyzkoušet hudbu';spErr(e)});
+};
+
+$('go').onclick=go;$('skip').onclick=skip;$('reset').onclick=reset;
+$('big').onclick=()=>{
+  const on=!document.body.classList.contains('big');
+  document.body.classList.toggle('big',on);$('big').textContent=on?'Zmenšit':'Velký displej';
+  try{if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
+    else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+};
+$('mini').onclick=()=>$('face').scrollIntoView({behavior:'smooth',block:'start'});
+document.addEventListener('keydown',e=>{
+  if(/^(INPUT|TEXTAREA|SELECT|BUTTON|A|SUMMARY)$/.test(e.target.tagName))return;
+  if(e.code==='Space'){e.preventDefault();go()}
+  else if(e.key==='ArrowRight')skip();
+  else if(e.key==='Escape'&&document.body.classList.contains('big'))$('big').click();
+});
+try{const io=new IntersectionObserver(en=>{faceHidden=!en[0].isIntersecting;render()},{threshold:.15});io.observe($('face'))}catch(e){}
+
+sync();spUI();if(!logged())$('setup').open=true;
+callback().then(()=>{if(logged())devices(true)});
+}
+</script>
+</body>
+</html>
