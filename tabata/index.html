@@ -48,6 +48,7 @@ h1{font-size:clamp(34px,4.6vw,46px);line-height:1.05;letter-spacing:-.01em;margi
 .g.d{background:var(--fg);border-color:var(--fg)}
 .g.c{border-color:var(--fg);background:repeating-linear-gradient(180deg,var(--fg) 0 6px,transparent 6px 12px)}
 .ctl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+#spApp{margin-top:8px}
 .mst{margin:10px 2px 0;font-size:15px;font-weight:600;color:var(--mut);min-height:1.5em}
 .mst.ok,.spst.ok{color:var(--ok)}
 .mst.err,.spst.err{color:var(--err)}
@@ -131,6 +132,7 @@ body.big .dig{font-size:min(46vh,34vw)}
         <button id="big" type="button">Velký displej</button>
       </div>
       <p class="mst" id="mst" role="status"></p>
+      <a class="btn" id="spApp" href="spotify:" hidden>Otevřít aplikaci Spotify</a>
     </div>
 
     <aside class="pan">
@@ -188,6 +190,7 @@ body.big .dig{font-size:min(46vh,34vw)}
         <label class="tg"><input type="checkbox" id="voice"> Hlas česky (Start, Pauza, Konec série)</label>
         <label class="rg" for="vol">Hlasitost pípání<input type="range" id="vol" min="0.1" max="1" step="0.05"></label>
         <p class="note">Na iPhonu vypni tichý režim, jinak pípání neuslyšíš.</p>
+        <p class="note" id="ver">Verze 5 (3. 12. 2026)</p>
       </section>
     </aside>
   </div>
@@ -198,6 +201,9 @@ body.big .dig{font-size:min(46vh,34vw)}
 const DEFAULT_CID='bc6753f74c7d49e5ba12dbed37f4d40d';
 
 const $=id=>document.getElementById(id);
+/* Klaudiina appka na stejném webu si stránky ukládá; staré kopie časovače z ní smažeme, ať se vždy načte nová verze. */
+try{if(window.caches)caches.keys().then(ks=>ks.filter(k=>/^(klaudie|robin)-v/.test(k)).forEach(k=>caches.open(k).then(c=>c.keys().then(rs=>rs.forEach(r=>{if(r.url.includes('/tabata/'))c.delete(r)})))))}catch(e){}
+const MOBILE=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
 const KEY='tabata-casovac-v2',TKEY='tabata-spotify-token',PKEY='tabata-spotify-pkce';
 const PRE={
   tabata:{l:'Tabata 20/10 ×8',prep:10,work:20,rest:10,n:8,rounds:1,rr:60},
@@ -207,7 +213,7 @@ const PRE={
 };
 const F=[['prep','Příprava','s',5,0,300],['work','Cvičení','s',5,1,900],['rest','Odpočinek','s',5,0,900],['n','Intervalů v kole','×',1,1,40],['rounds','Počet kol','×',1,1,30],['rr','Pauza mezi koly','s',15,0,1800]];
 const EX0='Dřepy\nKliky\nBěh v kliku (kolena k hrudníku)\nVýpady\nPrkno\nSkoky snožmo přes čáru\nSedy-lehy\nAngličáky';
-const DEF={prep:10,work:20,rest:10,n:8,rounds:1,rr:60,beep:true,voice:true,vmig:1,vol:.8,sp:'',mode:'always',shuf:false,cid:DEFAULT_CID,dev:'',devName:'',ex:EX0};
+const DEF={prep:10,work:20,rest:10,n:8,rounds:1,rr:60,beep:true,voice:true,vmig:1,vol:.8,sp:'',mode:'always',shuf:false,cid:DEFAULT_CID,dev:'',devName:'',devAuto:true,ex:EX0};
 const LAB={prep:'Připravit',work:'Cvič!',rest:'Odpočinek',round:'Pauza mezi koly'};
 let S=Object.assign({},DEF),S0={};
 try{S0=JSON.parse(localStorage.getItem(KEY)||'{}')||{};Object.assign(S,S0)}catch(e){}
@@ -279,7 +285,7 @@ function parseSp(v){
 }
 const logged=()=>!!(T.rt&&S.cid.trim());
 const spReady=()=>logged()&&!!parseSp(S.sp);
-function spMsg(t,k){for(const id of ['mst','spst']){const el=$(id);el.textContent=t||'';el.className=(id==='mst'?'mst':'spst')+(k?' '+k:'')}}
+function spMsg(t,k,app){for(const id of ['mst','spst']){const el=$(id);el.textContent=t||'';el.className=(id==='mst'?'mst':'spst')+(k?' '+k:'')}$('spApp').hidden=!app}
 function rnd(n){const a=new Uint8Array(n);crypto.getRandomValues(a);const c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~';return Array.from(a,x=>c[x%c.length]).join('')}
 async function chal(v){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return btoa(String.fromCharCode(...new Uint8Array(h))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 async function login(){
@@ -333,7 +339,7 @@ function spErr(e){
   const c=e&&e.code;let t='Spotify neodpověděl, zkus to znovu.';
   if(c==='login')t='Přihlas se ke Spotify (část Hudba ze Spotify).';
   else if(c==='net')t='Bez internetu, hudbu teď neovládám.';
-  else if(c===404)t='Spotify nenašel zařízení. Otevři aplikaci Spotify a klikni na Obnovit.';
+  else if(c===404||c==='nodev'){spMsg('Spotify teď nevidí zařízení „'+(S.devName||'?')+'“. Otevři na něm aplikaci Spotify (stačí na chvíli) a dej Start znovu.','err',true);mcur='err';return}
   else if(c===403&&/PREMIUM/i.test(e.reason||''))t='Ovládání hudby potřebuje Spotify Premium.';
   else if(c===403)t='Spotify příkaz odmítl ('+(e.reason||'403')+').';
   else if(c===429)t='Spotify chce chvíli klid, zkus to za minutu.';
@@ -343,23 +349,35 @@ async function devices(quiet){
   if(!logged())return;
   try{
     const j=await api('GET','/me/player/devices');devs=(j&&j.devices)||[];
-    let d=curDev()||devs.find(x=>x.name===S.devName)||devs.find(x=>x.is_active)||devs[0];
-    if(d){S.dev=d.id;S.devName=d.name}else{S.dev=''}
+    const d=pick();
+    if(d){S.dev=d.id;S.devName=d.name}
     save();renderDevs();
-    if(!devs.length)spMsg('Žádné zařízení. Otevři aplikaci Spotify na telefonu nebo Macu a klikni na Obnovit.','err');
-    else if(!quiet)spMsg('Spotify je připojený, hudba pojede na: '+(d?d.name:''),'ok');
+    if(!devs.length)spMsg('Spotify teď nevidí žádné zařízení. Otevři aplikaci Spotify a klikni na Obnovit.','err',true);
+    else if(!d)spMsg('Spotify teď nevidí zařízení „'+S.devName+'“. Otevři na něm aplikaci Spotify a klikni na Obnovit.','err',true);
+    else spMsg('Hudba pojede na: '+d.name,quiet?'':'ok');
   }catch(e){spErr(e)}
+}
+function pick(){
+  if(S.devAuto===false)return devs.find(x=>x.id===S.dev)||devs.find(x=>x.name===S.devName)||null;
+  return (MOBILE&&devs.find(x=>x.type==='Smartphone'))||devs.find(x=>x.is_active)||devs.find(x=>x.type==='Computer'&&!/web player/i.test(x.name))||devs[0]||null;
 }
 function renderDevs(){
   const sel=$('dev');sel.textContent='';
   if(!devs.length){const o=document.createElement('option');o.value='';o.textContent='Žádné zařízení';sel.append(o);return}
-  devs.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.name+(d.is_active?' (právě hraje)':'');if(d.id===S.dev)o.selected=true;sel.append(o)});
+  devs.forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.name+(d.type==='Smartphone'?' (telefon)':'')+(d.is_active?' (právě hraje)':'');if(d.id===S.dev)o.selected=true;sel.append(o)});
+  if(S.devName&&!curDev()){const o=document.createElement('option');o.value=S.dev;o.textContent=S.devName+' (teď nedostupné)';o.selected=true;sel.prepend(o)}
 }
 async function spPlay(){
   const L=parseSp(S.sp);if(!L)throw{code:'link'};
   const body=L.t==='track'?{uris:['spotify:track:'+L.id]}:{context_uri:'spotify:'+L.t+':'+L.id};
   try{await api('PUT','/me/player/play'+qs(),body)}
-  catch(e){if(e.code===404){await devices(true);if(!S.dev)throw e;await api('PUT','/me/player/play'+qs(),body)}else throw e}
+  catch(e){
+    if(e.code!==404)throw e;
+    const j=await api('GET','/me/player/devices');devs=(j&&j.devices)||[];renderDevs();
+    const d=devs.find(x=>x.id===S.dev)||devs.find(x=>x.name===S.devName);
+    if(!d)throw{code:'nodev'};
+    S.dev=d.id;save();await api('PUT','/me/player/play'+qs(),body);
+  }
   await api('PUT','/me/player/repeat'+qs({state:L.t==='track'?'track':'context'})).catch(()=>{});
   if(L.t!=='track'){
     await api('PUT','/me/player/shuffle'+qs({state:S.shuf?'true':'false'})).catch(()=>{});
@@ -432,6 +450,7 @@ function go(){
     if(testing){testing=false;$('test').textContent='Vyzkoušet hudbu'}
     started=false;mcur='off';low=false;
     if(logged()&&!parseSp(S.sp))spMsg('Hudba nepojede: vlož odkaz na playlist.','err');
+    else if(!logged()&&S.sp.trim())spMsg('Hudba nepojede: v tomhle prohlížeči ještě nejsi přihlášený ke Spotify (část Hudba ze Spotify).','err');
     st='run';last=performance.now();enter();
   }else{st='run';last=performance.now();music()}
   clearInterval(tm);tm=setInterval(tick,100);lock();render();
@@ -516,7 +535,7 @@ $('cpru').onclick=async()=>{try{await navigator.clipboard.writeText(RU);$('cpru'
 $('login').onclick=login;
 $('logout').onclick=()=>{T={};saveT();devs=[];spMsg('Odhlášeno ze Spotify.');spUI()};
 $('devR').onclick=()=>devices();
-$('dev').onchange=e=>{S.dev=e.target.value;const d=curDev();S.devName=d?d.name:'';save();if(d)spMsg('Hudba pojede na: '+d.name,'ok')};
+$('dev').onchange=e=>{S.dev=e.target.value;S.devAuto=false;const d=curDev();S.devName=d?d.name:'';save();if(d)spMsg('Hudba pojede na: '+d.name,'ok')};
 $('test').onclick=()=>{
   if(!parseSp(S.sp)){spMsg('Nejdřív vlož odkaz na playlist.','err');$('sp').focus();return}
   if(st==='run'||st==='pause')return;
