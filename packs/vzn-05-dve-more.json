@@ -1,0 +1,217 @@
+{
+ "schema": 1,
+ "id": "vzn-05-dve-more",
+ "course": "vzn",
+ "courseTitle": "Svět vzhůru nohama",
+ "lang": "cs",
+ "order": 5,
+ "version": 1,
+ "title": "Kde se potkávají dvě moře",
+ "cz": "Northland, mys Reinga, Auckland a počasí",
+ "subject": "vzn",
+ "subjects": [
+  "zeměpis",
+  "dějepis",
+  "matematika"
+ ],
+ "from": "2026-12-09",
+ "lessons": [
+  {
+   "id": "vzn5-mys",
+   "e": "🌊",
+   "art": "a2",
+   "title": "Mys, kde se srážejí moře",
+   "cz": "Cape Reinga / Te Rerenga Wairua",
+   "intro": "<p>Na úplném severu Zélandu je mys, kde se potkávají dvě moře. Pro Maory je to nejposvátnější místo celé země.</p><p class=\"cz\">Asi 7 minut.</p>",
+   "ex": [
+    {
+     "t": "tip",
+     "q": "Na severním cípu se potkávají dvě moře. Co tam asi uvidíš?",
+     "opts": [
+      "Pás, kde se tříští vlny",
+      "Vodu dvou úplně jiných barev",
+      "Nic zvláštního, moře je přece jedno",
+      "Netuším, uvidím na místě"
+     ],
+     "key": "more2",
+     "after": "Tip je uložený. Na konci lekce zjistíš, jak to tam vypadá doopravdy."
+    },
+    {
+     "t": "info",
+     "html": "<h3>Dvě moře</h3><p>Na západ od mysu je <b>Tasmanovo moře</b> (mezi Zélandem a Austrálií). Na východ <b>Tichý oceán</b>.</p><p>Proudy obou moří se potkávají nad mělčinou pod hladinou. Tam se vlny tříští a pění, za bouřky to vypadá jako vařící voda.</p>"
+    },
+    {
+     "t": "mc",
+     "q": "Které moře je na <b>západ</b> od mysu Reinga?",
+     "opts": [
+      "Tasmanovo moře",
+      "Tichý oceán",
+      "Indický oceán"
+     ],
+     "a": "Tasmanovo moře",
+     "why": "Tasmanovo moře leží mezi Zélandem a Austrálií. Kde je Austrálie?"
+    },
+    {
+     "t": "mc",
+     "q": "Proč se vlny tříští právě tam?",
+     "opts": [
+      "Potkávají se dva proudy nad mělčinou.",
+      "Je tam silnější vítr než jinde.",
+      "Ryby tam dělají vlny."
+     ],
+     "a": "Potkávají se dva proudy nad mělčinou."
+    },
+    {
+     "t": "info",
+     "html": "<h3>Te Rerenga Wairua</h3><p>Maorsky se mys jmenuje <b>Te Rerenga Wairua</b>, místo, odkud skáčou duše. Podle maorské víry sem po smrti putují duše a po kořeni prastarého stromu pōhutukawa sklouznou do moře a do podsvětí.</p><p>Proto se tu chováme jako v kostele: potichu a <b>nejíme tu</b>. Takhle o to prosí místní.</p>"
+    },
+    {
+     "t": "mc",
+     "q": "Co znamená Te Rerenga Wairua?",
+     "opts": [
+      "místo, odkud skáčou duše",
+      "konec silnice",
+      "maják na skále"
+     ],
+     "a": "místo, odkud skáčou duše"
+    },
+    {
+     "t": "mc",
+     "q": "Co na mysu Reinga dělat nebudeme?",
+     "opts": [
+      "Nebudeme tam jíst.",
+      "Nebudeme se dívat na moře.",
+      "Nebudeme fotit maják."
+     ],
+     "a": "Nebudeme tam jíst.",
+     "more": "Je to posvátné místo. Svačinu si dáme až kousek dál."
+    },
+    {
+     "t": "num",
+     "q": "Z města Kaitaia je to na mys asi 111 km. Auto jede v průměru 74 km/h. Za kolik hodin tam budeme? Napiš smíšené číslo.",
+     "form": "mixed",
+     "a": [
+      1,
+      1,
+      2
+     ],
+     "why": "Čas = dráha : rychlost = <span class=\"zl\"><b>111</b><b>74</b></span>. Zkrať: 111 i 74 jsou dělitelné 37."
+    },
+    {
+     "t": "info",
+     "html": "<h3>Jak to tam vypadá</h3><p>Barvu vody to moc nemění. Uvidíš ale <b>pás bílé pěny a tříštících se vln</b> daleko od břehu, tam kde se proudy srážejí.</p>",
+     "tip": "more2",
+     "tipok": [
+      "Pás, kde se tříští vlny"
+     ],
+     "ifok": "<p>Trefa! Uvažovala jsi přesně jako oceánograf.</p>",
+     "ifnot": "<p>Dobrý nápad na tip. Skutečnost je ale trochu jiná:</p>"
+    }
+   ]
+  },
+  {
+   "id": "vzn5-auckland",
+   "e": "🌋",
+   "art": "a5",
+   "title": "Město na sopkách a počasí za den",
+   "cz": "Auckland, Rangitoto a „čtyři roční období za jeden den“",
+   "intro": "<p>Auckland je největší město Zélandu a stojí na desítkách sopek. A počasí? To se tam umí změnit během hodiny.</p><p class=\"cz\">Asi 7 minut.</p>",
+   "ex": [
+    {
+     "t": "info",
+     "html": "<h3>Město na sopkách</h3><p>V Aucklandu a kolem něj je asi <b>50 sopek</b>. Přesné číslo záleží na tom, jak je počítáš, proto se uvádí 48 až 53.</p><p>Nejmladší je ostrov <b>Rangitoto</b>. Vznikl asi před <b>600 lety</b>, je vysoký 260 m a vychrlil tolik lávy jako všechny ostatní aucklandské sopky dohromady.</p>"
+    },
+    {
+     "t": "mc",
+     "q": "<b>Mýtus, nebo pravda?</b> Auckland je hlavní město Nového Zélandu.",
+     "opts": [
+      "Mýtus",
+      "Pravda"
+     ],
+     "a": "Mýtus",
+     "more": "Hlavní město je <b>Wellington</b> na jihu Severního ostrova. Auckland je ale největší."
+    },
+    {
+     "t": "mc",
+     "q": "Kolik let je asi ostrovu Rangitoto?",
+     "opts": [
+      "asi 600",
+      "asi 6 000",
+      "asi 6 milionů"
+     ],
+     "a": "asi 600",
+     "more": "Když Rangitoto vybuchlo, v Česku se stavěly gotické katedrály a na Zélandu už žili Maoři. Viděli to na vlastní oči!"
+    },
+    {
+     "t": "num",
+     "q": "Rangitoto vzniklo asi před 600 lety. Kolik je to století?",
+     "form": "int",
+     "a": [
+      6
+     ]
+    },
+    {
+     "t": "info",
+     "html": "<h3>Čtyři roční období za den</h3><p>Zéland leží uprostřed oceánu. Počasí přináší vítr od moře, a proto se mění rychle: ráno slunce, v poledne liják, odpoledne zase slunce.</p><p>A pozor na <b>slunce</b>. UV záření je tam silné a spálit se dá i za chladnějšího dne. Kiwi říkají: <b>Slip, slop, slap and wrap</b>: obleč tričko, namaž se, nasaď klobouk a brýle.</p>"
+    },
+    {
+     "t": "mc",
+     "q": "<b>Mýtus, nebo pravda?</b> Když je zataženo a chladno, spálit se nemůžeš.",
+     "opts": [
+      "Mýtus",
+      "Pravda"
+     ],
+     "a": "Mýtus",
+     "more": "UV paprsky projdou i mraky. Na Zélandu se mažeme vždycky."
+    },
+    {
+     "t": "mc",
+     "q": "Co si dáš do batohu na celý den na Zélandu?",
+     "opts": [
+      "pláštěnku i krém na opalování",
+      "jen plavky",
+      "jen teplou bundu"
+     ],
+     "a": "pláštěnku i krém na opalování"
+    },
+    {
+     "t": "num",
+     "q": "Představ si, že v prosinci zaprší 10 dní z 31. Jaká část prosince to je? Napiš zlomek.",
+     "form": "frac",
+     "a": [
+      10,
+      31
+     ],
+     "why": "Nahoru patří deštivé dny, dolů všechny dny v prosinci."
+    }
+   ]
+  }
+ ],
+ "missions": [
+  {
+   "id": "vzn5-m1",
+   "where": "mys Reinga",
+   "cz": "Najdi pás tříštících se vln, kde se potkávají dvě moře. Nakresli ho do atlasu a popiš, které moře je vlevo a které vpravo."
+  },
+  {
+   "id": "vzn5-m2",
+   "where": "mys Reinga",
+   "cz": "Najdi na skále prastarý strom pōhutukawa. Neboj se zeptat, kolik mu je let. A pamatuj: tady nejíme."
+  },
+  {
+   "id": "vzn5-m3",
+   "where": "Auckland, Mount Eden",
+   "cz": "Z vrcholu sopky Mount Eden spočítej, kolik dalších sopek vidíš. Nakresli panorama s Rangitotem."
+  },
+  {
+   "id": "vzn5-m4",
+   "where": "kterýkoli den",
+   "cz": "Zapisuj počasí po hodinách: ráno, poledne, odpoledne, večer. Byla to „čtyři roční období za den“?"
+  },
+  {
+   "id": "vzn5-m5",
+   "where": "pláž",
+   "cz": "Slip, slop, slap and wrap! Vyfoť celou rodinu správně namazanou, v kloboucích a brýlích."
+  }
+ ]
+}

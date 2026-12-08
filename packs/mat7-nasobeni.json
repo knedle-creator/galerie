@@ -1,0 +1,337 @@
+{
+ "schema": 1,
+ "id": "mat7-nasobeni",
+ "course": "mat7",
+ "courseTitle": "Matematika 7",
+ "subject": "mat",
+ "lang": "cs",
+ "order": 3,
+ "version": 1,
+ "title": "Násobení zlomků",
+ "cz": "Krát celé číslo, část z celku a zlomek krát zlomek",
+ "lessons": [
+  {
+   "id": "nz1-cele",
+   "e": "📿",
+   "title": "Zlomek krát celé číslo",
+   "cz": "Kolik je to dílků?",
+   "intro": "<p>Násobení zlomků je jednodušší než sčítání. Nemusíš hledat společného jmenovatele!</p><p class=\"cz\">Asi 6 minut.</p>",
+   "ex": [
+    {
+     "t": "info",
+     "html": "<h3>3 · <span class=\"zl\"><b>2</b><b>5</b></span></h3><p>Třikrát dvě pětiny = <span class=\"zl\"><b>2</b><b>5</b></span> + <span class=\"zl\"><b>2</b><b>5</b></span> + <span class=\"zl\"><b>2</b><b>5</b></span> = <span class=\"zl\"><b>6</b><b>5</b></span>.</p><div class=\"rule\">Násobíš jen <b>čitatel</b> (kolik mám dílků).<br><b>Jmenovatel</b> (jak velký je dílek) zůstává stejný.</div>"
+    },
+    {
+     "t": "fill",
+     "q": "Vybarvi 3 · <span class=\"zl\"><b>2</b><b>5</b></span>. Kolik dílků to je?",
+     "shape": "box",
+     "parts": 5,
+     "wholes": 2,
+     "a": 6,
+     "why": "Třikrát po dvou dílcích."
+    },
+    {
+     "t": "num",
+     "q": "Napiš to jako zlomek.",
+     "form": "frac",
+     "a": [
+      6,
+      5
+     ],
+     "lhs": "3 · <span class=\"zl\"><b>2</b><b>5</b></span>"
+    },
+    {
+     "t": "num",
+     "q": "A teď jako smíšené číslo.",
+     "form": "mixed",
+     "a": [
+      1,
+      1,
+      5
+     ],
+     "lhs": "<span class=\"zl\"><b>6</b><b>5</b></span>",
+     "why": "Jedna plná krabice na 5 míst a kolik dílků navíc?"
+    },
+    {
+     "t": "num",
+     "q": "Kolik je 4 · <span class=\"zl\"><b>1</b><b>9</b></span>?",
+     "form": "frac",
+     "a": [
+      4,
+      9
+     ],
+     "lhs": "4 · <span class=\"zl\"><b>1</b><b>9</b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Kolik je 2 · <span class=\"zl\"><b>3</b><b>7</b></span>?",
+     "form": "frac",
+     "a": [
+      6,
+      7
+     ],
+     "lhs": "2 · <span class=\"zl\"><b>3</b><b>7</b></span>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>Krať dřív, než násobíš</h3><p>6 · <span class=\"zl\"><b>5</b><b>8</b></span>: šestka a osmička se dají zkrátit dvojkou → 3 · <span class=\"zl\"><b>5</b><b>4</b></span> = <span class=\"zl\"><b>15</b><b>4</b></span> = 3<span class=\"zl\"><b>3</b><b>4</b></span>.</p><p>Menší čísla = míň počítání a míň chyb.</p>"
+    },
+    {
+     "t": "num",
+     "q": "Když je výsledek větší než 1, napiš ho jako smíšené číslo.",
+     "form": "mixed",
+     "a": [
+      3,
+      3,
+      4
+     ],
+     "lhs": "6 · <span class=\"zl\"><b>5</b><b>8</b></span>",
+     "why": "Zkrať 6 a 8 dvojkou."
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      2,
+      3
+     ],
+     "lhs": "3 · <span class=\"zl\"><b>2</b><b>9</b></span>",
+     "why": "Zkrať 3 a 9 trojkou."
+    }
+   ]
+  },
+  {
+   "id": "nz2-cast",
+   "e": "💎",
+   "title": "Část z celku",
+   "cz": "Slovíčko „z“ znamená krát",
+   "intro": "<p>Kolik jsou dvě třetiny z dvanácti korálků? Tohle budeš potřebovat i v obchodě, i u receptu.</p><p class=\"cz\">Asi 6 minut.</p>",
+   "ex": [
+    {
+     "t": "info",
+     "html": "<h3><span class=\"zl\"><b>2</b><b>3</b></span> z 12 korálků</h3><p>1. Rozděl 12 korálků na <b>3</b> hromádky: 12 : 3 = 4.</p><p>2. Vezmi <b>2</b> hromádky: 4 · 2 = <b>8</b>.</p><div class=\"rule\">Totéž jako násobení: <span class=\"zl\"><b>2</b><b>3</b></span> · 12 = <span class=\"zl\"><b>24</b><b>3</b></span> = 8.<br>Slovíčko <b>„z“</b> = <b>krát</b>.</div>"
+    },
+    {
+     "t": "num",
+     "q": "Kolik je <span class=\"zl\"><b>1</b><b>4</b></span> z 20 korálků?",
+     "form": "int",
+     "a": [
+      5
+     ],
+     "why": "Rozděl 20 na 4 hromádky."
+    },
+    {
+     "t": "num",
+     "q": "Kolik je <span class=\"zl\"><b>3</b><b>4</b></span> z 20 korálků?",
+     "form": "int",
+     "a": [
+      15
+     ],
+     "why": "Jedna čtvrtina je 5. Kolik jsou tři?"
+    },
+    {
+     "t": "num",
+     "q": "Kolik je <span class=\"zl\"><b>2</b><b>5</b></span> z 35 Kč?",
+     "form": "int",
+     "a": [
+      14
+     ],
+     "why": "35 : 5 = 7, pak krát 2."
+    },
+    {
+     "t": "mc",
+     "q": "Jak spočítáš <span class=\"zl\"><b>3</b><b>8</b></span> ze 40?",
+     "opts": [
+      "40 : 8 · 3",
+      "40 · 8 : 3",
+      "40 : 3 · 8"
+     ],
+     "a": "40 : 8 · 3",
+     "why": "Nejdřív děl jmenovatelem (na kolik dílů), pak násob čitatelem (kolik dílů vezmu)."
+    },
+    {
+     "t": "num",
+     "q": "Na náramek potřebuješ 48 korálků. <span class=\"zl\"><b>5</b><b>6</b></span> z nich jsou modré. Kolik je modrých?",
+     "form": "int",
+     "a": [
+      40
+     ]
+    },
+    {
+     "t": "num",
+     "q": "Slalomová trať má 24 branek. Závodnice projela <span class=\"zl\"><b>3</b><b>4</b></span> branek čistě, bez dotyku. Kolik branek to bylo?",
+     "form": "int",
+     "a": [
+      18
+     ]
+    },
+    {
+     "t": "num",
+     "q": "Parfém má 60 ml. Za týden ubyla <span class=\"zl\"><b>1</b><b>5</b></span>. Kolik ml ubylo?",
+     "form": "int",
+     "a": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nz3-zlomek",
+   "e": "🍕",
+   "title": "Zlomek krát zlomek",
+   "cz": "Nahoře krát nahoře, dole krát dole",
+   "intro": "<p>A co když násobíš zlomek zlomkem? Ukážu ti to na obrázku a pak už to půjde samo.</p><p class=\"cz\">Asi 8 minut.</p>",
+   "ex": [
+    {
+     "t": "info",
+     "html": "<h3>Polovina ze tří čtvrtin</h3><svg class=\"tahak\" viewBox=\"0 0 300 150\" role=\"img\" aria-label=\"Obdélník rozdělený na 4 sloupce a 2 řádky. 3 sloupce jsou žluté, z nich horní polovina je navíc růžová: 3 dílky z 8\"><rect x=\"20\" y=\"15\" width=\"60\" height=\"55\" fill=\"#F4B400\" fill-opacity=\"0.55\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"26\" y=\"21\" width=\"48\" height=\"43\" rx=\"6\" fill=\"#E0457B\" fill-opacity=\"0.75\"/><rect x=\"20\" y=\"70\" width=\"60\" height=\"55\" fill=\"#F4B400\" fill-opacity=\"0.55\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"80\" y=\"15\" width=\"60\" height=\"55\" fill=\"#F4B400\" fill-opacity=\"0.55\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"86\" y=\"21\" width=\"48\" height=\"43\" rx=\"6\" fill=\"#E0457B\" fill-opacity=\"0.75\"/><rect x=\"80\" y=\"70\" width=\"60\" height=\"55\" fill=\"#F4B400\" fill-opacity=\"0.55\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"140\" y=\"15\" width=\"60\" height=\"55\" fill=\"#F4B400\" fill-opacity=\"0.55\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"146\" y=\"21\" width=\"48\" height=\"43\" rx=\"6\" fill=\"#E0457B\" fill-opacity=\"0.75\"/><rect x=\"140\" y=\"70\" width=\"60\" height=\"55\" fill=\"#F4B400\" fill-opacity=\"0.55\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"200\" y=\"15\" width=\"60\" height=\"55\" fill=\"none\" fill-opacity=\"0.55\" stroke=\"currentColor\" stroke-width=\"2\"/><rect x=\"200\" y=\"70\" width=\"60\" height=\"55\" fill=\"none\" fill-opacity=\"0.55\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"150\" y=\"142\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"currentColor\">žlutá = 3/4 · růžová = polovina z nich = 3/8</text></svg><p>Polovina z <span class=\"zl\"><b>3</b><b>4</b></span> je <span class=\"zl\"><b>3</b><b>8</b></span>. A spočítat to jde i bez kreslení:</p><div class=\"rule\"><span class=\"zl\"><b>1</b><b>2</b></span> · <span class=\"zl\"><b>3</b><b>4</b></span> = <span class=\"zl\"><b>1 · 3</b><b>2 · 4</b></span> = <span class=\"zl\"><b>3</b><b>8</b></span><br><b>Čitatel krát čitatel, jmenovatel krát jmenovatel.</b></div>"
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      8,
+      15
+     ],
+     "lhs": "<span class=\"zl\"><b>2</b><b>3</b></span> · <span class=\"zl\"><b>4</b><b>5</b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      5,
+      14
+     ],
+     "lhs": "<span class=\"zl\"><b>1</b><b>2</b></span> · <span class=\"zl\"><b>5</b><b>7</b></span>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>Krácení křížem</h3><p><span class=\"zl\"><b>3</b><b>4</b></span> · <span class=\"zl\"><b>8</b><b>9</b></span>: <b>3 a 9</b> zkrátím trojkou, <b>4 a 8</b> čtyřkou.</p><p>Zbude <span class=\"zl\"><b>1</b><b>1</b></span> · <span class=\"zl\"><b>2</b><b>3</b></span> = <span class=\"zl\"><b>2</b><b>3</b></span>.</p><div class=\"rule\">Krátit smíš <b>nahoře s dole</b>, i křížem. Nikdy ne nahoře s nahoře.</div>"
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      2,
+      3
+     ],
+     "lhs": "<span class=\"zl\"><b>3</b><b>4</b></span> · <span class=\"zl\"><b>8</b><b>9</b></span>",
+     "why": "Zkrať 3 s 9 a 4 s 8."
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      3,
+      4
+     ],
+     "lhs": "<span class=\"zl\"><b>5</b><b>6</b></span> · <span class=\"zl\"><b>9</b><b>10</b></span>",
+     "why": "Zkrať 5 s 10 a 6 s 9."
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      1,
+      6
+     ],
+     "lhs": "<span class=\"zl\"><b>4</b><b>15</b></span> · <span class=\"zl\"><b>5</b><b>8</b></span>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>Smíšené číslo</h3><p>Smíšené číslo nejdřív převeď na nepravý zlomek:</p><p>1<span class=\"zl\"><b>1</b><b>2</b></span> · <span class=\"zl\"><b>2</b><b>3</b></span> = <span class=\"zl\"><b>3</b><b>2</b></span> · <span class=\"zl\"><b>2</b><b>3</b></span> = 1</p>"
+    },
+    {
+     "t": "num",
+     "q": "Když je výsledek větší než 1, napiš ho jako smíšené číslo.",
+     "form": "mixed",
+     "a": [
+      1,
+      1,
+      2
+     ],
+     "lhs": "2<span class=\"zl\"><b>1</b><b>4</b></span> · <span class=\"zl\"><b>2</b><b>3</b></span>",
+     "why": "2<span class=\"zl\"><b>1</b><b>4</b></span> = <span class=\"zl\"><b>9</b><b>4</b></span>. Pak krať 9 se 3 a 4 se 2."
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "id": "nz-mix",
+   "e": "🎯",
+   "title": "Násobení: trénink",
+   "cz": "Mix všeho",
+   "ex": [
+    {
+     "t": "num",
+     "q": "Když je výsledek větší než 1, napiš ho jako smíšené číslo.",
+     "form": "mixed",
+     "a": [
+      1,
+      1,
+      3
+     ],
+     "lhs": "3 · <span class=\"zl\"><b>4</b><b>9</b></span>",
+     "why": "Zkrať 3 a 9."
+    },
+    {
+     "t": "num",
+     "q": "Kolik je <span class=\"zl\"><b>3</b><b>5</b></span> z 45?",
+     "form": "int",
+     "a": [
+      27
+     ]
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      1,
+      9
+     ],
+     "lhs": "<span class=\"zl\"><b>7</b><b>12</b></span> · <span class=\"zl\"><b>4</b><b>21</b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      1,
+      5
+     ],
+     "lhs": "<span class=\"zl\"><b>4</b><b>9</b></span> · <span class=\"zl\"><b>3</b><b>8</b></span> · <span class=\"zl\"><b>6</b><b>5</b></span>",
+     "why": "Krať, co jde, i přes tři zlomky."
+    },
+    {
+     "t": "num",
+     "q": "Když je výsledek větší než 1, napiš ho jako smíšené číslo.",
+     "form": "mixed",
+     "a": [
+      1,
+      1,
+      2
+     ],
+     "lhs": "1<span class=\"zl\"><b>2</b><b>3</b></span> · <span class=\"zl\"><b>9</b><b>10</b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Když je výsledek větší než 1, napiš ho jako smíšené číslo.",
+     "form": "int",
+     "a": [
+      4
+     ],
+     "lhs": "3<span class=\"zl\"><b>1</b><b>3</b></span> · 1<span class=\"zl\"><b>1</b><b>5</b></span>",
+     "why": "Obě smíšená čísla převeď na nepravé zlomky."
+    }
+   ]
+  }
+ ]
+}

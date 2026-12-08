@@ -1,0 +1,236 @@
+{
+ "schema": 1,
+ "id": "mat7-slozeny",
+ "course": "mat7",
+ "courseTitle": "Matematika 7",
+ "subject": "mat",
+ "lang": "cs",
+ "order": 5,
+ "version": 1,
+ "title": "Složený zlomek",
+ "cz": "Zlomek ve zlomku je jen dělení",
+ "lessons": [
+  {
+   "id": "sz1-patro",
+   "e": "🏢",
+   "title": "Zlomek ve zlomku",
+   "cz": "Zlomková čára = dělení",
+   "intro": "<p>Složený zlomek vypadá jako patrový dům. Ale je to jen jinak napsané dělení, a to už umíš.</p><p class=\"cz\">Asi 6 minut.</p>",
+   "ex": [
+    {
+     "t": "info",
+     "html": "<h3>Zlomková čára = dělení</h3><p><span class=\"zl zz\"><b><span class=\"zl\"><b>1</b><b>2</b></span></b><b><span class=\"zl\"><b>3</b><b>4</b></span></b></span> = <span class=\"zl\"><b>1</b><b>2</b></span> : <span class=\"zl\"><b>3</b><b>4</b></span></p><p>Hlavní (nejdelší) čára dělí to, co je nahoře, tím, co je dole.</p>"
+    },
+    {
+     "t": "mc",
+     "q": "<span class=\"zl zz\"><b><span class=\"zl\"><b>3</b><b>5</b></span></b><b><span class=\"zl\"><b>1</b><b>2</b></span></b></span> je totéž jako…",
+     "opts": [
+      "<span class=\"zl\"><b>3</b><b>5</b></span> : <span class=\"zl\"><b>1</b><b>2</b></span>",
+      "<span class=\"zl\"><b>3</b><b>5</b></span> · <span class=\"zl\"><b>1</b><b>2</b></span>",
+      "<span class=\"zl\"><b>3</b><b>5</b></span> − <span class=\"zl\"><b>1</b><b>2</b></span>"
+     ],
+     "a": "<span class=\"zl\"><b>3</b><b>5</b></span> : <span class=\"zl\"><b>1</b><b>2</b></span>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>Trik: vnější a vnitřní</h3><p><span class=\"zl zz\"><b><span class=\"zl\"><b>a</b><b>b</b></span></b><b><span class=\"zl\"><b>c</b><b>d</b></span></b></span> = <span class=\"zl\"><b>a · d</b><b>b · c</b></span></p><p><b>Vnější</b> čísla (úplně nahoře a úplně dole) jdou <b>nahoru</b>, <b>vnitřní</b> (u hlavní čáry) jdou <b>dolů</b>.</p>"
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      2,
+      3
+     ],
+     "lhs": "<span class=\"zl zz\"><b><span class=\"zl\"><b>1</b><b>2</b></span></b><b><span class=\"zl\"><b>3</b><b>4</b></span></b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Když je výsledek větší než 1, napiš ho jako smíšené číslo.",
+     "form": "mixed",
+     "a": [
+      1,
+      1,
+      5
+     ],
+     "lhs": "<span class=\"zl zz\"><b><span class=\"zl\"><b>3</b><b>5</b></span></b><b><span class=\"zl\"><b>1</b><b>2</b></span></b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      3,
+      4
+     ],
+     "lhs": "<span class=\"zl zz\"><b><span class=\"zl\"><b>2</b><b>3</b></span></b><b><span class=\"zl\"><b>8</b><b>9</b></span></b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Vyjde celé číslo.",
+     "form": "int",
+     "a": [
+      2
+     ],
+     "lhs": "<span class=\"zl zz\"><b><span class=\"zl\"><b>5</b><b>6</b></span></b><b><span class=\"zl\"><b>5</b><b>12</b></span></b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Vyjde celé číslo.",
+     "form": "int",
+     "a": [
+      6
+     ],
+     "lhs": "<span class=\"zl zz\"><b>4</b><b><span class=\"zl\"><b>2</b><b>3</b></span></b></span>",
+     "why": "4 = <span class=\"zl\"><b>4</b><b>1</b></span>."
+    }
+   ]
+  },
+  {
+   "id": "sz2-soucet",
+   "e": "🧗",
+   "title": "Když je nahoře nebo dole výpočet",
+   "cz": "Nejdřív patra zvlášť, pak dělit",
+   "intro": "<p>Někdy je nahoře nebo dole celý příklad. Pak postupuješ po patrech jako lezec po stěně: nejdřív horní patro, pak dolní a nakonec dělíš.</p><p class=\"cz\">Asi 8 minut.</p>",
+   "ex": [
+    {
+     "t": "info",
+     "html": "<h3>Po patrech</h3><p><span class=\"zl zz\"><b><span class=\"zl\"><b>1</b><b>2</b></span> + <span class=\"zl\"><b>1</b><b>4</b></span></b><b><span class=\"zl\"><b>3</b><b>8</b></span></b></span></p><p>1. Nahoře: <span class=\"zl\"><b>1</b><b>2</b></span> + <span class=\"zl\"><b>1</b><b>4</b></span> = <span class=\"zl\"><b>3</b><b>4</b></span></p><p>2. Dole: <span class=\"zl\"><b>3</b><b>8</b></span></p><p>3. Dělím: <span class=\"zl\"><b>3</b><b>4</b></span> : <span class=\"zl\"><b>3</b><b>8</b></span> = <b>2</b></p>"
+    },
+    {
+     "t": "num",
+     "q": "Nahoře: kolik je <span class=\"zl\"><b>1</b><b>3</b></span> + <span class=\"zl\"><b>1</b><b>6</b></span>? Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      1,
+      2
+     ],
+     "why": "Společný jmenovatel je 6."
+    },
+    {
+     "t": "num",
+     "q": "Dole: kolik je 1 − <span class=\"zl\"><b>1</b><b>4</b></span>?",
+     "form": "frac",
+     "a": [
+      3,
+      4
+     ],
+     "why": "1 = <span class=\"zl\"><b>4</b><b>4</b></span>."
+    },
+    {
+     "t": "num",
+     "q": "A teď celý složený zlomek.",
+     "form": "frac",
+     "a": [
+      2,
+      3
+     ],
+     "lhs": "<span class=\"zl zz\"><b><span class=\"zl\"><b>1</b><b>3</b></span> + <span class=\"zl\"><b>1</b><b>6</b></span></b><b>1 − <span class=\"zl\"><b>1</b><b>4</b></span></b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Když je výsledek větší než 1, napiš ho jako smíšené číslo.",
+     "form": "mixed",
+     "a": [
+      1,
+      1,
+      5
+     ],
+     "lhs": "<span class=\"zl zz\"><b><span class=\"zl\"><b>1</b><b>4</b></span> + <span class=\"zl\"><b>1</b><b>2</b></span></b><b><span class=\"zl\"><b>5</b><b>8</b></span></b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      1,
+      4
+     ],
+     "lhs": "<span class=\"zl zz\"><b>1 − <span class=\"zl\"><b>2</b><b>3</b></span></b><b>1 + <span class=\"zl\"><b>1</b><b>3</b></span></b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      1,
+      3
+     ],
+     "lhs": "<span class=\"zl zz\"><b><span class=\"zl\"><b>3</b><b>4</b></span> − <span class=\"zl\"><b>1</b><b>2</b></span></b><b><span class=\"zl\"><b>1</b><b>2</b></span> + <span class=\"zl\"><b>1</b><b>4</b></span></b></span>"
+    },
+    {
+     "t": "mc",
+     "q": "Co je u složeného zlomku s výpočty nahoře a dole nejčastější chyba?",
+     "opts": [
+      "Začnu dělit dřív, než spočítám patra.",
+      "Spočítám nejdřív horní patro.",
+      "Na konci výsledek zkrátím."
+     ],
+     "a": "Začnu dělit dřív, než spočítám patra.",
+     "more": "Proto: horní patro, dolní patro, dělení. Vždycky v tomhle pořadí."
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "id": "sz-mix",
+   "e": "🎯",
+   "title": "Složený zlomek: trénink",
+   "cz": "Mix",
+   "ex": [
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      2,
+      3
+     ],
+     "lhs": "<span class=\"zl zz\"><b><span class=\"zl\"><b>4</b><b>9</b></span></b><b><span class=\"zl\"><b>2</b><b>3</b></span></b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Když je výsledek větší než 1, napiš ho jako smíšené číslo.",
+     "form": "mixed",
+     "a": [
+      1,
+      1,
+      6
+     ],
+     "lhs": "<span class=\"zl zz\"><b><span class=\"zl\"><b>7</b><b>8</b></span></b><b><span class=\"zl\"><b>3</b><b>4</b></span></b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      2,
+      3
+     ],
+     "lhs": "<span class=\"zl zz\"><b><span class=\"zl\"><b>1</b><b>2</b></span> + <span class=\"zl\"><b>1</b><b>3</b></span></b><b>1<span class=\"zl\"><b>1</b><b>4</b></span></b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      1,
+      2
+     ],
+     "lhs": "<span class=\"zl zz\"><b>2 − <span class=\"zl\"><b>3</b><b>4</b></span></b><b>2<span class=\"zl\"><b>1</b><b>2</b></span></b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Když je výsledek větší než 1, napiš ho jako smíšené číslo.",
+     "form": "int",
+     "a": [
+      2
+     ],
+     "lhs": "<span class=\"zl zz\"><b><span class=\"zl\"><b>2</b><b>3</b></span> + <span class=\"zl\"><b>5</b><b>6</b></span></b><b><span class=\"zl\"><b>1</b><b>2</b></span> + <span class=\"zl\"><b>1</b><b>4</b></span></b></span>"
+    }
+   ]
+  }
+ ]
+}

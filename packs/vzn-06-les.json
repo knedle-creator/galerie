@@ -1,0 +1,196 @@
+{
+ "schema": 1,
+ "id": "vzn-06-les",
+ "course": "vzn",
+ "courseTitle": "Svět vzhůru nohama",
+ "lang": "cs",
+ "order": 6,
+ "version": 1,
+ "title": "Les, jaký u nás neroste",
+ "cz": "Kauri, stříbrná kapradina a koru",
+ "subject": "vzn",
+ "subjects": [
+  "přírodopis",
+  "výtvarná výchova",
+  "matematika"
+ ],
+ "from": "2026-12-09",
+ "lessons": [
+  {
+   "id": "vzn6-kauri",
+   "e": "🌳",
+   "art": "a3",
+   "title": "Obr Tāne Mahuta",
+   "cz": "Strom starší než Česko",
+   "intro": "<p>V lese Waipoua na severu stojí strom, kterému se říká Pán lesa. Je tak starý, že pamatuje časy dávno před prvními českými knížaty.</p><p class=\"cz\">Asi 7 minut.</p>",
+   "ex": [
+    {
+     "t": "tip",
+     "q": "Jak starý je asi největší strom kauri na Zélandu?",
+     "opts": [
+      "asi 100 let",
+      "asi 500 let",
+      "přes 1000 let",
+      "Netuším"
+     ],
+     "key": "kauri",
+     "after": "Tip je uložený. Za chvíli se dozvíš, jak to je."
+    },
+    {
+     "t": "info",
+     "html": "<h3>Tāne Mahuta</h3><p>Je vysoký asi <b>51 m</b> a obvod jeho kmene je skoro <b>14 m</b>.</p><p>Jak je starý, přesně neví nikdo. Odhady jsou od <b>1 250 do 2 500 let</b>, nejčastěji se uvádí kolem 1 500.</p>",
+     "tip": "kauri",
+     "tipok": [
+      "přes 1000 let"
+     ],
+     "ifok": "<p>Trefa! Je to opravdu prastarý strom.</p>",
+     "ifnot": "<p>Je mnohem starší, než by člověk čekal:</p>"
+    },
+    {
+     "t": "num",
+     "q": "Kmen má obvod asi 14 m. Každé dítě obejme rukama 1,5 m. Kolik dětí se musí chytit za ruce, aby kmen obešly dokola?",
+     "form": "int",
+     "a": [
+      10
+     ],
+     "why": "14 : 1,5 vyjde 9 a kousek. Devět dětí nestačí, kousek by chyběl."
+    },
+    {
+     "t": "num",
+     "q": "Strom je vysoký 51 m. Jedno patro domu má asi 3 m. Kolik pater by měl dům vysoký jako Tāne Mahuta?",
+     "form": "int",
+     "a": [
+      17
+     ]
+    },
+    {
+     "t": "info",
+     "html": "<h3>Pán lesa</h3><p>Strom se jmenuje po maorském bohu <b>Tānem</b>. Podle pověsti roztrhl objetí svých rodičů, Otce nebe a Matky země, aby mezi nimi bylo světlo. Pak Matku zemi oblékl do lesa.</p><p>Všechny stromy a ptáci v lese jsou podle Maorů Tāneho děti.</p>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>Neviditelný nepřítel</h3><p>Kauri ohrožuje nemoc, která žije v <b>půdě</b>. Strom pomalu usychá. Lidé ji roznášejí <b>blátem na botách</b>.</p><p>Proto jsou u vstupu do lesa <b>čisticí stanice</b>: botu vydrhneš kartáčem a postříkáš. A chodí se jen po stezce, protože kauri má kořeny těsně pod povrchem.</p>"
+    },
+    {
+     "t": "mc",
+     "q": "Proč si u lesa s kauri čistíš boty?",
+     "opts": [
+      "Aby se do lesa nedostala nemoc v blátě.",
+      "Aby boty hezky vypadaly.",
+      "Protože je to zákon proti hmyzu."
+     ],
+     "a": "Aby se do lesa nedostala nemoc v blátě."
+    },
+    {
+     "t": "mc",
+     "q": "Proč se nesmí chodit mimo stezku a ke kmeni?",
+     "opts": [
+      "Kauri má citlivé kořeny těsně pod povrchem.",
+      "Pod stromem jsou hadi.",
+      "Strom by mohl spadnout."
+     ],
+     "a": "Kauri má citlivé kořeny těsně pod povrchem.",
+     "more": "A hadi na Zélandu nežijí vůbec, to už víš."
+    }
+   ]
+  },
+  {
+   "id": "vzn6-kapradina",
+   "e": "🌿",
+   "art": "a6",
+   "title": "Stříbrná kapradina a koru",
+   "cz": "Symbol, který uvidíš všude",
+   "intro": "<p>Na Zélandu rostou kapradiny vysoké jako stromy. Jedna z nich se stala znakem celé země.</p><p class=\"cz\">Asi 6 minut.</p>",
+   "ex": [
+    {
+     "t": "info",
+     "html": "<h3>Stříbrná kapradina</h3><p>Maorsky <b>ponga</b>. Je to stromová kapradina, vyroste až kolem 10 m. Spodní strana listů je <b>stříbřitá</b>.</p><p>Vypráví se, že lovci kdysi otáčeli listy stříbrnou stranou nahoru a v měsíčním světle podle nich našli cestu z lesa.</p>"
+    },
+    {
+     "t": "mc",
+     "q": "Která strana listu stříbrné kapradiny je stříbrná?",
+     "opts": [
+      "spodní",
+      "horní",
+      "obě"
+     ],
+     "a": "spodní"
+    },
+    {
+     "t": "info",
+     "html": "<h3>Kde ji uvidíš</h3><p>Stříbrnou kapradinu mají na dresech <b>All Blacks</b>, ragbyový tým. Netbalistky se dokonce jmenují <b>Silver Ferns</b>. Najdeš ji na mincích, suvenýrech i na letadlech.</p>"
+    },
+    {
+     "t": "info",
+     "html": "<h3>Koru</h3><p>Mladý list kapradiny je stočený do spirály. Maorsky se jmenuje <b>koru</b>. Je to symbol nového života a růstu, protože se list rozvíjí a roste.</p><p>Koru najdeš v maorských řezbách, tetováních a v logu zélandských aerolinek.</p>"
+    },
+    {
+     "t": "mc",
+     "q": "Co znamená koru?",
+     "opts": [
+      "nový život a růst",
+      "konec cesty",
+      "moře"
+     ],
+     "a": "nový život a růst"
+    },
+    {
+     "t": "mc",
+     "q": "Jaký tvar má koru?",
+     "opts": [
+      "spirála",
+      "hvězda",
+      "čtverec"
+     ],
+     "a": "spirála"
+    },
+    {
+     "t": "mc",
+     "q": "<b>Mýtus, nebo pravda?</b> Kapradina může být vysoká jako strom.",
+     "opts": [
+      "Mýtus",
+      "Pravda"
+     ],
+     "a": "Pravda",
+     "more": "Stromové kapradiny rostou na Zélandu už od dob dinosaurů."
+    },
+    {
+     "t": "num",
+     "q": "Kapradina vyroste až 10 m. Ty měříš asi 1,5 m. Kolikrát by ses celá vešla nad sebe do výšky kapradiny?",
+     "form": "int",
+     "a": [
+      6
+     ],
+     "why": "10 : 1,5 je 6 a kousek. Celá se vejdeš jen šestkrát."
+    }
+   ]
+  }
+ ],
+ "missions": [
+  {
+   "id": "vzn6-m1",
+   "where": "vstup do lesa",
+   "cz": "U čisticí stanice vydrhni boty a postříkej je. Pak zkontroluj boty celé rodiny. Jsi hlídka kauri!"
+  },
+  {
+   "id": "vzn6-m2",
+   "where": "les Waipoua",
+   "cz": "Postav se k zábradlí u Tāne Mahuty a nakresli ho do atlasu. Vedle nakresli sebe ve stejném měřítku."
+  },
+  {
+   "id": "vzn6-m3",
+   "where": "les s kapradinami",
+   "cz": "Najdi stříbrnou kapradinu a otoč list. Je zespodu opravdu stříbrný? Vyfoť obě strany."
+  },
+  {
+   "id": "vzn6-m4",
+   "where": "kdekoli",
+   "cz": "Najdi stočený mladý list, koru. Nakresli ho a vymysli z něj vlastní vzor na náramek."
+  },
+  {
+   "id": "vzn6-m5",
+   "where": "letiště nebo obchod",
+   "cz": "Najdi koru nebo stříbrnou kapradinu v logu, na dresu nebo minci. Kolik jich za den spočítáš?"
+  }
+ ]
+}

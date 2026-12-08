@@ -367,7 +367,7 @@ function numForm(E) {
   const frac = `<span class="nfrac">${numIn('n1', 'čitatel (nahoře)')}<i></i>${numIn('n2', 'jmenovatel (dole)')}</span>`;
   const whole = nbox(numIn('n0', 'celá část'), 'celé'), comma = '<span class="ncomma">,</span>';
   let right, note = '';
-  if (E.form === 'int') right = numIn('n0', 'číslo');
+  if (E.form === 'int') right = String(E.a[0]).length > 3 ? nbox(numIn('n0', 'číslo', 7), '', 'wide') : numIn('n0', 'číslo'); // velká čísla (písemné násobení) potřebují víc číslic
   else if (E.form === 'frac') right = frac;
   else if (E.form === 'mixed') { right = `${numIn('n0', 'celé číslo')}${frac}`; note = 'Vlevo celé číslo, vpravo zlomek.'; }
   else if (E.form === 'dec') right = `<span class="ndec">${whole}${comma}${nbox(numIn('n3', 'za čárkou', 5), 'za čárkou', 'wide')}</span>`;
@@ -424,7 +424,12 @@ function checkNum() {
   const same = x => x.length === v.length && x.every((k, i) => k === v[i]);
   if (same(E.a) || (E.alt || []).some(same)) { ins.forEach(i => { i.disabled = true; }); return good(); }
   const a = E.a; let msg = '';
-  if (E.form === 'frac' && v[0] === a[1] && v[1] === a[0]) msg = 'Čísla jsou prohozená. Nahoru patří, kolik dílků máš, dolů, na kolik dílků je celek rozdělený.';
+  // stejná hodnota, jen nezkrácená (6/8 místo 3/4) nebo 1 5/4 místo 2 1/4
+  const val = x => E.form === 'frac' ? (x[1] ? x[0] / x[1] : NaN) : E.form === 'mixed' ? (x[2] ? x[0] + x[1] / x[2] : NaN) : NaN;
+  const sameVal = Math.abs(val(v) - val(a)) < 1e-9;
+  if (sameVal && E.form === 'mixed' && v[1] >= v[2]) msg = 'Hodnota sedí! Jen ve zlomku je víc dílků, než má celek. Převeď je na celé.';
+  else if (sameVal) msg = 'Hodnota sedí! Jen to ještě zkrať na základní tvar.';
+  else if (E.form === 'frac' && v[0] === a[1] && v[1] === a[0]) msg = 'Čísla jsou prohozená. Nahoru patří, kolik dílků máš, dolů, na kolik dílků je celek rozdělený.';
   else if (E.form === 'mixed') {
     if (v[0] !== a[0]) msg = 'Zkus znovu spočítat plné krabice. To je to celé číslo vlevo.';
     else if (v[2] !== a[2]) msg = 'Celé číslo máš dobře. Dole ve zlomku zůstává, kolik míst má jedna krabice.';

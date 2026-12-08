@@ -1,0 +1,318 @@
+{
+ "schema": 1,
+ "id": "mat7-deleni",
+ "course": "mat7",
+ "courseTitle": "Matematika 7",
+ "subject": "mat",
+ "lang": "cs",
+ "order": 4,
+ "version": 1,
+ "title": "Dělení zlomků",
+ "cz": "Převrácené číslo a dělení = násobení",
+ "lessons": [
+  {
+   "id": "dz1-vejde",
+   "e": "🍕",
+   "title": "Kolikrát se to vejde?",
+   "cz": "Dělení jako počítání dílků a převrácené číslo",
+   "intro": "<p>Dělení zlomkem zní složitě, ale je to jen otázka: <b>kolikrát se to tam vejde?</b></p><p class=\"cz\">Asi 6 minut.</p>",
+   "ex": [
+    {
+     "t": "info",
+     "html": "<h3>3 : <span class=\"zl\"><b>1</b><b>4</b></span></h3><p>Kolikrát se čtvrtka pizzy vejde do 3 celých pizz?</p><p>Každá pizza má 4 čtvrtky. 3 pizzy → 3 · 4 = <b>12</b> čtvrtek.</p><div class=\"rule\">3 : <span class=\"zl\"><b>1</b><b>4</b></span> = 3 · 4 = 12<br>Dělit čtvrtinou = násobit čtyřmi.</div>"
+    },
+    {
+     "t": "num",
+     "q": "Kolikrát se třetina vejde do 2 celých? 2 : <span class=\"zl\"><b>1</b><b>3</b></span>",
+     "form": "int",
+     "a": [
+      6
+     ],
+     "why": "Kolik třetin je v jedné celé? A ve dvou?"
+    },
+    {
+     "t": "num",
+     "q": "5 : <span class=\"zl\"><b>1</b><b>2</b></span>",
+     "form": "int",
+     "a": [
+      10
+     ],
+     "lhs": "5 : <span class=\"zl\"><b>1</b><b>2</b></span>",
+     "why": "Kolik půlek je v 5 celých?"
+    },
+    {
+     "t": "info",
+     "html": "<h3>Převrácené číslo</h3><p>Prohodíš čitatel a jmenovatel:</p><p><span class=\"zl\"><b>2</b><b>3</b></span> → <span class=\"zl\"><b>3</b><b>2</b></span> &nbsp;·&nbsp; <span class=\"zl\"><b>1</b><b>4</b></span> → 4 &nbsp;·&nbsp; 5 = <span class=\"zl\"><b>5</b><b>1</b></span> → <span class=\"zl\"><b>1</b><b>5</b></span></p><p>Smíšené číslo nejdřív převeď: 2<span class=\"zl\"><b>1</b><b>2</b></span> = <span class=\"zl\"><b>5</b><b>2</b></span> → <span class=\"zl\"><b>2</b><b>5</b></span></p>"
+    },
+    {
+     "t": "num",
+     "q": "Napiš převrácené číslo k <span class=\"zl\"><b>3</b><b>7</b></span>.",
+     "form": "frac",
+     "a": [
+      7,
+      3
+     ]
+    },
+    {
+     "t": "num",
+     "q": "Napiš převrácené číslo k 6.",
+     "form": "frac",
+     "a": [
+      1,
+      6
+     ],
+     "why": "6 = 6 lomeno 1. Prohoď."
+    },
+    {
+     "t": "num",
+     "q": "Napiš převrácené číslo k 2<span class=\"zl\"><b>1</b><b>2</b></span>.",
+     "form": "frac",
+     "a": [
+      2,
+      5
+     ],
+     "why": "Nejdřív 2<span class=\"zl\"><b>1</b><b>2</b></span> = <span class=\"zl\"><b>5</b><b>2</b></span>."
+    },
+    {
+     "t": "mc",
+     "q": "Když číslo vynásobíš jeho převráceným číslem, vyjde vždycky…",
+     "opts": [
+      "1",
+      "0",
+      "2"
+     ],
+     "a": "1",
+     "more": "<span class=\"zl\"><b>2</b><b>3</b></span> · <span class=\"zl\"><b>3</b><b>2</b></span> = <span class=\"zl\"><b>6</b><b>6</b></span> = 1. Proto jim říkáme převrácená čísla."
+    }
+   ]
+  },
+  {
+   "id": "dz2-pravidlo",
+   "e": "🔄",
+   "title": "Dělit = násobit převráceným",
+   "cz": "Jedno pravidlo na všechno",
+   "intro": "<p>Tady je celý trik dělení zlomků. Jedno pravidlo a máš hotovo.</p><p class=\"cz\">Asi 7 minut.</p>",
+   "ex": [
+    {
+     "t": "info",
+     "html": "<h3>Pravidlo</h3><div class=\"rule\"><span class=\"zl\"><b>a</b><b>b</b></span> : <span class=\"zl\"><b>c</b><b>d</b></span> = <span class=\"zl\"><b>a</b><b>b</b></span> · <span class=\"zl\"><b>d</b><b>c</b></span><br>První zlomek nech, <b>dělení změň na krát</b> a <b>druhý zlomek převrať</b>.</div><p><span class=\"zl\"><b>3</b><b>4</b></span> : <span class=\"zl\"><b>1</b><b>2</b></span> = <span class=\"zl\"><b>3</b><b>4</b></span> · <span class=\"zl\"><b>2</b><b>1</b></span> = <span class=\"zl\"><b>6</b><b>4</b></span> = 1<span class=\"zl\"><b>1</b><b>2</b></span></p><p>Dává to smysl: půlka se do tří čtvrtin vejde jednou a ještě napůl.</p>"
+    },
+    {
+     "t": "mc",
+     "q": "Co uděláš jako první u <span class=\"zl\"><b>2</b><b>7</b></span> : <span class=\"zl\"><b>4</b><b>5</b></span>?",
+     "opts": [
+      "Druhý zlomek převrátím na <span class=\"zl\"><b>5</b><b>4</b></span> a budu násobit.",
+      "Převrátím první zlomek.",
+      "Vydělím 2 : 4 a 7 : 5."
+     ],
+     "a": "Druhý zlomek převrátím na <span class=\"zl\"><b>5</b><b>4</b></span> a budu násobit."
+    },
+    {
+     "t": "num",
+     "q": "Když je výsledek větší než 1, napiš ho jako smíšené číslo.",
+     "form": "mixed",
+     "a": [
+      1,
+      1,
+      5
+     ],
+     "lhs": "<span class=\"zl\"><b>2</b><b>5</b></span> : <span class=\"zl\"><b>1</b><b>3</b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      1,
+      2
+     ],
+     "lhs": "<span class=\"zl\"><b>3</b><b>8</b></span> : <span class=\"zl\"><b>3</b><b>4</b></span>",
+     "why": "Po převrácení zkrať: 3 se 3 a 4 s 8."
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      2,
+      3
+     ],
+     "lhs": "<span class=\"zl\"><b>4</b><b>9</b></span> : <span class=\"zl\"><b>2</b><b>3</b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Vyjde celé číslo.",
+     "form": "int",
+     "a": [
+      2
+     ],
+     "lhs": "<span class=\"zl\"><b>5</b><b>6</b></span> : <span class=\"zl\"><b>5</b><b>12</b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      1,
+      20
+     ],
+     "lhs": "<span class=\"zl\"><b>7</b><b>10</b></span> : 14",
+     "why": "14 = <span class=\"zl\"><b>14</b><b>1</b></span>, převrácené <span class=\"zl\"><b>1</b><b>14</b></span>."
+    },
+    {
+     "t": "num",
+     "q": "Na stole leží <span class=\"zl\"><b>3</b><b>4</b></span> metru šňůrky. Na jeden náramek je potřeba <span class=\"zl\"><b>1</b><b>8</b></span> metru. Kolik náramků z ní bude?",
+     "form": "int",
+     "a": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dz3-smisena",
+   "e": "🧮",
+   "title": "Smíšená čísla a krácení",
+   "cz": "Nejdřív převést, pak převrátit, pak krátit",
+   "intro": "<p>Tři kroky po sobě. Nespěchej, každý krok zvlášť.</p><p class=\"cz\">Asi 7 minut.</p>",
+   "ex": [
+    {
+     "t": "info",
+     "html": "<h3>Tři kroky</h3><p>1<span class=\"zl\"><b>1</b><b>3</b></span> : <span class=\"zl\"><b>2</b><b>9</b></span></p><p>1. Převedu: 1<span class=\"zl\"><b>1</b><b>3</b></span> = <span class=\"zl\"><b>4</b><b>3</b></span></p><p>2. Převrátím druhý a násobím: <span class=\"zl\"><b>4</b><b>3</b></span> · <span class=\"zl\"><b>9</b><b>2</b></span></p><p>3. Krátím: 4 s 2, 3 s 9 → 2 · 3 = <b>6</b></p>"
+    },
+    {
+     "t": "num",
+     "q": "Kolik je 1<span class=\"zl\"><b>1</b><b>3</b></span> : <span class=\"zl\"><b>2</b><b>9</b></span>?",
+     "form": "int",
+     "a": [
+      6
+     ],
+     "lhs": "1<span class=\"zl\"><b>1</b><b>3</b></span> : <span class=\"zl\"><b>2</b><b>9</b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Když je výsledek větší než 1, napiš ho jako smíšené číslo.",
+     "form": "mixed",
+     "a": [
+      3,
+      1,
+      3
+     ],
+     "lhs": "2<span class=\"zl\"><b>1</b><b>2</b></span> : <span class=\"zl\"><b>3</b><b>4</b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      1,
+      2
+     ],
+     "lhs": "<span class=\"zl\"><b>3</b><b>5</b></span> : 1<span class=\"zl\"><b>1</b><b>5</b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Vyjde celé číslo.",
+     "form": "int",
+     "a": [
+      3
+     ],
+     "lhs": "3<span class=\"zl\"><b>3</b><b>4</b></span> : 1<span class=\"zl\"><b>1</b><b>4</b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      4,
+      15
+     ],
+     "lhs": "<span class=\"zl\"><b>6</b><b>25</b></span> : <span class=\"zl\"><b>9</b><b>10</b></span>"
+    },
+    {
+     "t": "mc",
+     "q": "Odhad: <span class=\"zl\"><b>9</b><b>10</b></span> : <span class=\"zl\"><b>1</b><b>10</b></span> bude…",
+     "opts": [
+      "větší než 1",
+      "menší než 1"
+     ],
+     "a": "větší než 1",
+     "why": "Kolikrát se jedna desetina vejde do devíti desetin?",
+     "more": "Když dělíš číslem menším než 1, výsledek je větší než to, co dělíš."
+    }
+   ]
+  }
+ ],
+ "practice": [
+  {
+   "id": "dz-mix",
+   "e": "🎯",
+   "title": "Dělení: trénink",
+   "cz": "Mix všeho",
+   "ex": [
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      3,
+      4
+     ],
+     "lhs": "<span class=\"zl\"><b>2</b><b>3</b></span> : <span class=\"zl\"><b>8</b><b>9</b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Když je výsledek větší než 1, napiš ho jako smíšené číslo.",
+     "form": "mixed",
+     "a": [
+      1,
+      1,
+      4
+     ],
+     "lhs": "<span class=\"zl\"><b>5</b><b>6</b></span> : <span class=\"zl\"><b>2</b><b>3</b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "frac",
+     "a": [
+      1,
+      14
+     ],
+     "lhs": "<span class=\"zl\"><b>4</b><b>7</b></span> : 8"
+    },
+    {
+     "t": "num",
+     "q": "Vyjde celé číslo.",
+     "form": "int",
+     "a": [
+      8
+     ],
+     "lhs": "6 : <span class=\"zl\"><b>3</b><b>4</b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Když je výsledek větší než 1, napiš ho jako smíšené číslo.",
+     "form": "mixed",
+     "a": [
+      1,
+      1,
+      2
+     ],
+     "lhs": "2<span class=\"zl\"><b>1</b><b>4</b></span> : 1<span class=\"zl\"><b>1</b><b>2</b></span>"
+    },
+    {
+     "t": "num",
+     "q": "Výsledek napiš v základním tvaru.",
+     "form": "mixed",
+     "a": [
+      1,
+      1,
+      3
+     ],
+     "lhs": "<span class=\"zl\"><b>10</b><b>21</b></span> : <span class=\"zl\"><b>5</b><b>14</b></span>"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,886 @@
+{
+ "schema": 1,
+ "id": "harmonize2-unit3",
+ "course": "harmonize2",
+ "courseTitle": "Harmonize 2",
+ "order": 3,
+ "version": 1,
+ "title": "Unit 3: Fresh air",
+ "cz": "Lekce 3: Venku. Aktivity, akce, will a podmínka s if",
+ "people": {
+  "Mia": {
+   "e": "👧",
+   "pitch": 1.2,
+   "voice": 0
+  },
+  "Leo": {
+   "e": "👦",
+   "pitch": 0.8,
+   "voice": 1
+  }
+ },
+ "lessons": [
+  {
+   "id": "u3-activities",
+   "e": "🪁",
+   "art": "a2",
+   "title": "Outdoor activities",
+   "cz": "Venkovní aktivity",
+   "intro": "<p>Deset aktivit venku. Většinu z nich si můžeš vyzkoušet v parku nebo na výletě.</p><div class=\"rule\">Aktivitu řekneš slovesem s <b>-ing</b>: I love <b>cycling</b>. We went <b>rowing</b>.</div>",
+   "words": [
+    [
+     "🚴",
+     "cycling",
+     "cyklistika"
+    ],
+    [
+     "🛸",
+     "drone flying",
+     "létání s dronem"
+    ],
+    [
+     "🧗",
+     "free running",
+     "volný běh"
+    ],
+    [
+     "🥏",
+     "Frisbee throwing",
+     "házení frisbee"
+    ],
+    [
+     "⛸️",
+     "in-line skating",
+     "jízda na inline bruslích"
+    ],
+    [
+     "🏃",
+     "jogging",
+     "jogging"
+    ],
+    [
+     "🪁",
+     "kite-flying",
+     "pouštění draka"
+    ],
+    [
+     "🛴",
+     "microscooting",
+     "mikrokoloběžkování"
+    ],
+    [
+     "🚣",
+     "rowing",
+     "veslování"
+    ],
+    [
+     "🏋️",
+     "working out",
+     "cvičení"
+    ]
+   ],
+   "ex": [
+    {
+     "t": "mc",
+     "q": "🪁 What’s this activity?",
+     "opts": [
+      "kite-flying",
+      "drone flying",
+      "Frisbee throwing"
+     ],
+     "a": "kite-flying",
+     "say": "What’s this activity?"
+    },
+    {
+     "t": "listen",
+     "say": "rowing",
+     "cz": "veslování",
+     "opts": [
+      "rowing",
+      "jogging",
+      "cycling"
+     ],
+     "a": "rowing"
+    },
+    {
+     "t": "pair",
+     "q": "Spoj obrázek s aktivitou.",
+     "pairs": [
+      [
+       "🚴",
+       "cycling"
+      ],
+      [
+       "🛴",
+       "microscooting"
+      ],
+      [
+       "⛸️",
+       "in-line skating"
+      ],
+      [
+       "🏋️",
+       "working out"
+      ]
+     ]
+    },
+    {
+     "t": "listen",
+     "say": "free running",
+     "cz": "volný běh",
+     "opts": [
+      "free running",
+      "fun run",
+      "jogging"
+     ],
+     "a": "free running"
+    },
+    {
+     "t": "gap",
+     "s": "There’s no wind today. It isn’t a good day for ___.",
+     "opts": [
+      "kite-flying",
+      "jogging",
+      "cycling"
+     ],
+     "a": "kite-flying",
+     "why": "Co potřebuje vítr?"
+    },
+    {
+     "t": "gap",
+     "s": "I’d love to go in a boat. Let’s try ___.",
+     "opts": [
+      "rowing",
+      "drone flying",
+      "working out"
+     ],
+     "a": "rowing"
+    },
+    {
+     "t": "gap",
+     "s": "You jump over walls and benches when you do ___.",
+     "opts": [
+      "free running",
+      "Frisbee throwing",
+      "microscooting"
+     ],
+     "a": "free running"
+    },
+    {
+     "t": "build",
+     "cz": "[[Ráda|Rád]] jezdím na kole v parku.",
+     "a": "I like cycling in the park.",
+     "extra": [
+      "cycle",
+      "on"
+     ]
+    },
+    {
+     "t": "speak",
+     "a": "I’d like to try rowing in New Zealand."
+    }
+   ]
+  },
+  {
+   "id": "u3-events",
+   "e": "🎡",
+   "art": "a4",
+   "title": "Outdoor events and parks",
+   "cz": "Akce venku a co je v parku",
+   "intro": "<p>Co se dá dělat o víkendu venku a co najdeš v parku.</p>",
+   "words": [
+    [
+     "🎨",
+     "arts and crafts market",
+     "trh uměleckých řemesel"
+    ],
+    [
+     "🎭",
+     "carnival",
+     "karneval"
+    ],
+    [
+     "🚗",
+     "car show",
+     "výstava aut"
+    ],
+    [
+     "⚽",
+     "charity football match",
+     "charitativní fotbalový zápas"
+    ],
+    [
+     "🎤",
+     "concert",
+     "koncert"
+    ],
+    [
+     "🌮",
+     "food truck festival",
+     "festival jídla"
+    ],
+    [
+     "🎡",
+     "funfair",
+     "lunapark"
+    ],
+    [
+     "🏃",
+     "fun run",
+     "charitativní běžecký závod"
+    ],
+    [
+     "🎸",
+     "music festival",
+     "hudební festival"
+    ],
+    [
+     "🎬",
+     "outdoor cinema",
+     "letní kino"
+    ],
+    [
+     "🪑",
+     "bench",
+     "lavička"
+    ],
+    [
+     "🌉",
+     "bridge",
+     "most"
+    ],
+    [
+     "🦆",
+     "duck pond",
+     "rybník pro kachny"
+    ],
+    [
+     "🏞️",
+     "lake",
+     "jezero"
+    ],
+    [
+     "🎭",
+     "open-air theatre",
+     "divadlo pod širým nebem"
+    ],
+    [
+     "💪",
+     "outdoor gym",
+     "venkovní tělocvična"
+    ]
+   ],
+   "ex": [
+    {
+     "t": "mc",
+     "q": "🎡 What’s this?",
+     "opts": [
+      "funfair",
+      "fun run",
+      "carnival"
+     ],
+     "a": "funfair",
+     "say": "What’s this?"
+    },
+    {
+     "t": "listen",
+     "say": "outdoor cinema",
+     "cz": "letní kino",
+     "opts": [
+      "outdoor cinema",
+      "open-air theatre",
+      "concert"
+     ],
+     "a": "outdoor cinema"
+    },
+    {
+     "t": "pair",
+     "q": "Spoj anglicky a česky.",
+     "pairs": [
+      [
+       "arts and crafts market",
+       "trh uměleckých řemesel"
+      ],
+      [
+       "fun run",
+       "charitativní běh"
+      ],
+      [
+       "car show",
+       "výstava aut"
+      ],
+      [
+       "duck pond",
+       "rybník pro kachny"
+      ]
+     ]
+    },
+    {
+     "t": "gap",
+     "s": "You can buy jewellery and T-shirts at the ___.",
+     "opts": [
+      "arts and crafts market",
+      "car show",
+      "fun run"
+     ],
+     "a": "arts and crafts market"
+    },
+    {
+     "t": "gap",
+     "s": "We ran 5 km for charity at the ___.",
+     "opts": [
+      "fun run",
+      "funfair",
+      "outdoor cinema"
+     ],
+     "a": "fun run"
+    },
+    {
+     "t": "gap",
+     "s": "The children are playing on the ___.",
+     "opts": [
+      "playground",
+      "bridge",
+      "lake"
+     ],
+     "a": "playground"
+    },
+    {
+     "t": "gap",
+     "s": "Let’s sit on that ___ and eat our sandwiches.",
+     "opts": [
+      "bench",
+      "path",
+      "skatepark"
+     ],
+     "a": "bench"
+    },
+    {
+     "t": "speak",
+     "a": "There’s a music festival in the park this weekend."
+    }
+   ]
+  },
+  {
+   "id": "u3-will",
+   "e": "🔮",
+   "art": "a1",
+   "title": "will / won’t",
+   "cz": "Předpovědi: co bude a co nebude",
+   "intro": "<p>Když předpovídáš budoucnost, použij <b>will</b> (zkráceně <b>’ll</b>) a <b>won’t</b>.</p><div class=\"rule\">It <b>will</b> be sunny. = It’<b>ll</b> be sunny.<br>It <b>won’t</b> rain. (won’t = will not)<br><b>Will</b> it be hot? – Yes, it <b>will</b>. / No, it <b>won’t</b>.</div><p>Po will jde sloveso bez to a bez -s: She will <b>like</b> it. (ne: will likes, ne: will to like)</p>",
+   "words": [
+    [
+     "🔮",
+     "will",
+     "budu, bude…"
+    ],
+    [
+     "🙅",
+     "won’t",
+     "nebude"
+    ],
+    [
+     "❓",
+     "Will it…?",
+     "Bude…?"
+    ],
+    [
+     "🤔",
+     "I think…",
+     "myslím, že…"
+    ]
+   ],
+   "ex": [
+    {
+     "t": "gap",
+     "s": "In New Zealand it ___ be summer in December.",
+     "opts": [
+      "will",
+      "won’t",
+      "is going"
+     ],
+     "a": "will"
+    },
+    {
+     "t": "gap",
+     "s": "It’s summer there, so it ___ snow on the beach.",
+     "opts": [
+      "won’t",
+      "will",
+      "doesn’t will"
+     ],
+     "a": "won’t"
+    },
+    {
+     "t": "gap",
+     "s": "My brother ___ love the lizards.",
+     "opts": [
+      "will",
+      "wills",
+      "will to"
+     ],
+     "a": "will",
+     "why": "Will je pro všechny osoby stejné. Žádné -s ani to."
+    },
+    {
+     "t": "gap",
+     "s": "She will ___ the beach.",
+     "opts": [
+      "like",
+      "likes",
+      "to like"
+     ],
+     "a": "like",
+     "why": "Po will je sloveso v základním tvaru."
+    },
+    {
+     "t": "mc",
+     "q": "Will it be hot in Auckland? – Yes, …",
+     "opts": [
+      "it will.",
+      "it is.",
+      "it does."
+     ],
+     "a": "it will.",
+     "say": "Will it be hot in Auckland?"
+    },
+    {
+     "t": "mc",
+     "q": "Will we see penguins? – No, …",
+     "opts": [
+      "we won’t.",
+      "we will.",
+      "we don’t."
+     ],
+     "a": "we won’t."
+    },
+    {
+     "t": "type",
+     "s": "I think we ___ a lot of sheep. (see)",
+     "a": [
+      "will see",
+      "’ll see",
+      "'ll see"
+     ],
+     "why": "will + see"
+    },
+    {
+     "t": "build",
+     "cz": "Myslím, že na Zélandu bude horko.",
+     "a": "I think it will be hot in New Zealand.",
+     "extra": [
+      "is",
+      "wills"
+     ]
+    },
+    {
+     "t": "speak",
+     "a": "It won’t rain tomorrow."
+    }
+   ]
+  },
+  {
+   "id": "u3-if",
+   "e": "🌦️",
+   "art": "a5",
+   "title": "If it rains, we’ll…",
+   "cz": "Podmínka: když…, tak…",
+   "intro": "<p>Když chceš říct, co se stane, <b>když</b> něco nastane, použij <b>if</b>.</p><div class=\"rule\"><b>If</b> + přítomný čas, <b>will</b> + sloveso<br><b>If</b> it <b>rains</b>, we<b>’ll stay</b> in the tent.<br>We<b>’ll go</b> kayaking <b>if</b> the sea <b>is</b> calm.</div><p>Pozor: za <b>if</b> nikdy nedáváme will. ❌ If it will rain… ✅ If it rains…<br>Když věta začíná na If, píšeme čárku.</p>",
+   "words": [
+    [
+     "❓",
+     "if",
+     "když, jestli"
+    ],
+    [
+     "🌧️",
+     "If it rains, …",
+     "Když bude pršet, …"
+    ],
+    [
+     "☀️",
+     "If it’s sunny, …",
+     "Když bude slunečno, …"
+    ]
+   ],
+   "ex": [
+    {
+     "t": "gap",
+     "s": "If it ___, we’ll stay in the tent.",
+     "opts": [
+      "rains",
+      "will rain",
+      "rain"
+     ],
+     "a": "rains",
+     "why": "Za if je přítomný čas: it rains."
+    },
+    {
+     "t": "gap",
+     "s": "If the sea is calm, we ___ go kayaking.",
+     "opts": [
+      "’ll",
+      "are",
+      "did"
+     ],
+     "a": "’ll",
+     "why": "Ve druhé části je will (’ll)."
+    },
+    {
+     "t": "mc",
+     "q": "Která věta je správně?",
+     "opts": [
+      "If it’s sunny, we’ll go to the beach.",
+      "If it will be sunny, we go to the beach.",
+      "If it’s sunny, we going to the beach."
+     ],
+     "a": "If it’s sunny, we’ll go to the beach."
+    },
+    {
+     "t": "gap",
+     "s": "We won’t see kiwis if we ___ quiet.",
+     "opts": [
+      "aren’t",
+      "won’t be",
+      "not"
+     ],
+     "a": "aren’t",
+     "why": "Za if přítomný čas: we aren’t."
+    },
+    {
+     "t": "type",
+     "s": "If my brother ___ a lizard, he’ll be happy. (find)",
+     "a": [
+      "finds"
+     ],
+     "why": "Za if je přítomný čas a u he/she přidáš -s."
+    },
+    {
+     "t": "build",
+     "cz": "Když bude foukat, budeme pouštět draka.",
+     "a": "If it’s windy, we’ll go kite-flying.",
+     "extra": [
+      "will",
+      "be"
+     ]
+    },
+    {
+     "t": "mc",
+     "q": "Kam patří čárka?",
+     "opts": [
+      "If I’m tired, I’ll rest.",
+      "I’ll rest, if I’m tired.",
+      "If, I’m tired I’ll rest."
+     ],
+     "a": "If I’m tired, I’ll rest.",
+     "why": "Čárka je za částí s if, když věta začíná na If."
+    },
+    {
+     "t": "speak",
+     "a": "If it’s sunny, we’ll go to the beach."
+    }
+   ]
+  },
+  {
+   "id": "u3-help",
+   "e": "🤝",
+   "art": "a3",
+   "title": "Can I help?",
+   "cz": "Prosba o pomoc a nabídka pomoci",
+   "intro": "<p>Věty, které se ti budou na cestě hodit každý den.</p>",
+   "words": [
+    [
+     "🙏",
+     "Could you help me, please?",
+     "Mohl(a) byste mi pomoct, prosím?"
+    ],
+    [
+     "😓",
+     "I can’t manage this on my own.",
+     "Nezvládnu to [[sama|sám]]."
+    ],
+    [
+     "🤲",
+     "Could you give me a hand with these?",
+     "Pomohl(a) byste mi s tímhle?"
+    ],
+    [
+     "🙂",
+     "What can I do to help?",
+     "Jak můžu pomoct?"
+    ],
+    [
+     "✋",
+     "Do you need a hand with that?",
+     "Potřebujete s tím pomoct?"
+    ],
+    [
+     "💪",
+     "Can you manage?",
+     "Zvládnete to?"
+    ]
+   ],
+   "ex": [
+    {
+     "t": "mc",
+     "q": "Chceš někoho slušně požádat o pomoc. Co řekneš?",
+     "opts": [
+      "Could you help me, please?",
+      "Help me now!",
+      "Can you manage?"
+     ],
+     "a": "Could you help me, please?"
+    },
+    {
+     "t": "mc",
+     "q": "Vidíš paní s těžkými taškami. Co jí nabídneš?",
+     "opts": [
+      "Do you need a hand with that?",
+      "Could you help me, please?",
+      "I can’t manage this."
+     ],
+     "a": "Do you need a hand with that?"
+    },
+    {
+     "t": "listen",
+     "say": "What can I do to help?",
+     "cz": "Jak můžu pomoct?",
+     "opts": [
+      "What can I do to help?",
+      "Can you manage?",
+      "What else can I do?"
+     ],
+     "a": "What can I do to help?"
+    },
+    {
+     "t": "gap",
+     "s": "This tent is heavy. Could you give me a ___ with it?",
+     "opts": [
+      "hand",
+      "help",
+      "favour"
+     ],
+     "a": "hand",
+     "why": "give me a hand = pomoz mi"
+    },
+    {
+     "t": "gap",
+     "s": "I can’t manage this on my ___.",
+     "opts": [
+      "own",
+      "self",
+      "alone"
+     ],
+     "a": "own"
+    },
+    {
+     "t": "speak",
+     "a": "Could you help me, please?"
+    },
+    {
+     "t": "speak",
+     "a": "Do you need a hand with that?"
+    }
+   ]
+  }
+ ],
+ "dialogs": [
+  {
+   "id": "u3-d1",
+   "title": "At the campsite",
+   "cz": "V kempu na Zélandu",
+   "people": [
+    "Mia",
+    "Leo"
+   ],
+   "lines": [
+    {
+     "who": "Leo",
+     "en": "Hi! Do you need a hand with that tent?",
+     "cz": "Ahoj! Potřebuješ pomoct s tím stanem?"
+    },
+    {
+     "who": "Mia",
+     "en": "Yes, please. I can’t manage it on my own.",
+     "cz": "Ano, prosím. Sama to nezvládnu."
+    },
+    {
+     "who": "Leo",
+     "en": "No problem. Where are you from?",
+     "cz": "Žádný problém. Odkud jsi?"
+    },
+    {
+     "who": "Mia",
+     "en": "I’m from the Czech Republic. It’s winter there now!",
+     "cz": "Jsem z Česka. Teď je tam zima!"
+    },
+    {
+     "who": "Leo",
+     "en": "Here it’s summer. Tomorrow it will be hot and sunny.",
+     "cz": "Tady je léto. Zítra bude horko a slunečno."
+    },
+    {
+     "who": "Mia",
+     "en": "Great! If it’s sunny, we’ll go kayaking.",
+     "cz": "Super! Když bude slunečno, pojedeme na kajak."
+    },
+    {
+     "who": "Leo",
+     "en": "And if it’s windy, you can go kite-flying on the beach.",
+     "cz": "A když bude foukat, můžete pouštět draka na pláži."
+    },
+    {
+     "who": "Mia",
+     "en": "Cool! Thanks for your help.",
+     "cz": "Paráda! Díky za pomoc."
+    }
+   ],
+   "qs": [
+    {
+     "q": "What does Mia need help with?",
+     "opts": [
+      "her tent",
+      "her kayak",
+      "her kite"
+     ],
+     "a": "her tent",
+     "line": 0
+    },
+    {
+     "q": "What will the weather be like tomorrow?",
+     "opts": [
+      "hot and sunny",
+      "cold and rainy",
+      "windy"
+     ],
+     "a": "hot and sunny",
+     "line": 4
+    },
+    {
+     "q": "What will Mia do if it’s sunny?",
+     "opts": [
+      "go kayaking",
+      "go kite-flying",
+      "stay in the tent"
+     ],
+     "a": "go kayaking",
+     "line": 5
+    }
+   ]
+  }
+ ],
+ "readings": [
+  {
+   "id": "u3-r1",
+   "title": "Fresh air in New Zealand",
+   "cz": "Venku na Novém Zélandu",
+   "subject": "zeměpis",
+   "paragraphs": [
+    {
+     "en": "New Zealanders love being outside. Many families go tramping at the weekend. Tramping is the Kiwi word for hiking.",
+     "cz": "Novozélanďané rádi tráví čas venku. Hodně rodin chodí o víkendu „tramping“. Tak Kiwi říkají pěší turistice."
+    },
+    {
+     "en": "There are tracks in the mountains and in the forests, with huts where you can sleep.",
+     "cz": "V horách a lesích jsou stezky a chaty, kde se dá přespat."
+    },
+    {
+     "en": "On the beach, people go surfing, kayaking and kite-flying. Lifeguards watch the swimmers. You should always swim between the red and yellow flags.",
+     "cz": "Na pláži lidé surfují, jezdí na kajaku a pouštějí draky. Plavčíci hlídají plavce. Plavat se má vždycky mezi červenožlutými vlajkami."
+    },
+    {
+     "en": "In the cities, there are parks with outdoor gyms, playgrounds and skateparks. In summer, there are outdoor cinemas and music festivals.",
+     "cz": "Ve městech jsou parky s venkovními posilovnami, hřišti a skateparky. V létě jsou letní kina a hudební festivaly."
+    }
+   ],
+   "glossary": [
+    [
+     "tramping",
+     "pěší turistika (na Zélandu)"
+    ],
+    [
+     "track",
+     "stezka"
+    ],
+    [
+     "hut",
+     "chata, horská bouda"
+    ],
+    [
+     "lifeguard",
+     "plavčík"
+    ],
+    [
+     "swimmer",
+     "plavec"
+    ],
+    [
+     "flag",
+     "vlajka"
+    ],
+    [
+     "outside",
+     "venku"
+    ]
+   ],
+   "qs": [
+    {
+     "q": "What is tramping?",
+     "opts": [
+      "hiking",
+      "swimming",
+      "cycling"
+     ],
+     "a": "hiking"
+    },
+    {
+     "q": "Where should you swim?",
+     "opts": [
+      "between the red and yellow flags",
+      "near the rocks",
+      "far from the lifeguards"
+     ],
+     "a": "between the red and yellow flags"
+    },
+    {
+     "q": "What can you find in city parks?",
+     "opts": [
+      "outdoor gyms and skateparks",
+      "huts",
+      "surf schools"
+     ],
+     "a": "outdoor gyms and skateparks"
+    }
+   ],
+   "think": "Kterou aktivitu z Unit 3 si chceš vyzkoušet ty? Napiš to anglicky: I’ll try…"
+  }
+ ],
+ "writing": [
+  {
+   "id": "u3-w1",
+   "title": "My holiday plans",
+   "e": "🧭",
+   "task": "Write about what you will do in the holidays. Use will and if.",
+   "cz": "Napiš anglicky 4 věty o tom, co budeš dělat o prázdninách. Třeba: I think I’ll try rowing. If it’s windy, we’ll go kite-flying.",
+   "placeholder": "I think I’ll …  If it’s …, we’ll …",
+   "focus": "will / won’t, If + přítomný čas"
+  }
+ ],
+ "missions": [
+  {
+   "id": "u3-m1",
+   "where": "každé ráno",
+   "cz": "Ráno řekni nebo napiš anglicky předpověď: Today it will be… We’ll… Večer zkontroluj, jak to dopadlo: It was…"
+  },
+  {
+   "id": "u3-m2",
+   "where": "pláž nebo park",
+   "cz": "Najdi 3 aktivity z Unit 3 a řekni anglicky, co lidé dělají: They’re cycling. He’s kite-flying."
+  },
+  {
+   "id": "u3-m3",
+   "where": "venku nebo doma",
+   "cz": "Nabídni někomu anglicky pomoc: Do you need a hand with that? Nebo o ni požádej: Could you help me, please?"
+  }
+ ]
+}
