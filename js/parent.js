@@ -144,7 +144,8 @@ function panel() {
     <p class="cz">Náhled platí jen v zařízení, kde ho zapnete. V telefonu dítěte ho po kontrole zase vypněte.</p></div>` : ''}
 
    <div class="card"><h2>Ostatní</h2>
-    <div class="actions"><button class="btn ghost" id="cpin">Změnit PIN</button><button class="btn ghost" id="rst">Smazat všechna data…</button></div></div>
+    <p class="cz" id="ver">Verze appky v tomhle telefonu: …</p>
+    <div class="actions"><button class="btn ghost" id="upd">Načíst novou verzi</button><button class="btn ghost" id="cpin">Změnit PIN</button><button class="btn ghost" id="rst">Smazat všechna data…</button></div></div>
    <div class="actions"><button class="btn wide" id="out">Zamknout a odejít</button></div>`;
 
   $('#snd').onchange = e => { S.sound = e.target.checked; save(); };
@@ -181,6 +182,14 @@ function panel() {
     $$('[data-close]', c).forEach(b => b.addEventListener('click', () => { $$('input[name=kdo]').forEach(i => { i.checked = i.value === P.id; }); }));
   });
   $('#out').onclick = () => { unlocked = false; toHome(); };
+  // verze = jméno offline kopie (klaudie-v17, robin-v16…), pomůže při hledání chyb na dálku
+  if (window.caches) caches.keys().then(k => { const el = $('#ver'); if (el) el.textContent = 'Verze appky v tomhle telefonu: ' + (k.filter(x => /-v\d+$/.test(x)).join(', ') || 'zatím bez offline kopie'); }).catch(() => {});
+  $('#upd').onclick = async () => {
+    // zeptá se webu na novou verzi, chvíli počká na instalaci a obnoví appku (nic se nesmaže)
+    toast('Hledám novou verzi…');
+    try { const r = await navigator.serviceWorker?.getRegistration(); if (r) { await r.update(); await new Promise(ok => setTimeout(ok, 4000)); } } catch (err) { /* bez internetu */ }
+    location.reload();
+  };
   $('#cpin').onclick = () => { S.pin = null; save(); unlocked = false; lock(); };
   $$('[data-rm]').forEach(b => b.onclick = async () => {
     const o = getUserPacks(); delete o[b.dataset.rm]; setUserPacks(o); await loadAll(); toast('Balíček odebrán.'); panel();

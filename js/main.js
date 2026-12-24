@@ -33,4 +33,17 @@ start();
 
 // Offline režim. Na localhostu se vypíná, aby se při vývoji vždy načetla nejnovější verze (zapneš ho přes ?sw=1).
 const dev = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !/[?&]sw=1/.test(location.search);
-if ('serviceWorker' in navigator && !dev) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && !dev) {
+  const mel = !!navigator.serviceWorker.controller; // false = úplně první spuštění, tam se nic neobnovuje
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+    // Při návratu do appky (z pozadí) se zeptá, jestli na webu není nová verze.
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+  }).catch(() => {});
+  // Nová verze se nainstalovala: obnoví se sama, ale jen na přehledových obrazovkách, ne uprostřed cvičení nebo psaní.
+  let hotovo = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    const kde = (history.state && history.state.name) || 'home';
+    if (!mel || hotovo || !['home', 'subject', 'course', 'pack', 'list'].includes(kde)) return;
+    hotovo = true; location.reload();
+  });
+}
